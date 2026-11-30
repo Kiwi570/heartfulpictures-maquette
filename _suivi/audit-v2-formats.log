@@ -1,0 +1,19 @@
+… mesures
+  15/234
+  41/234
+  69/234
+  92/234
+  123/234
+  147/234
+  168/234
+  195/234
+  215/234
+  fait en 293 s
+… mesures:balayage
+  fait en 48 s
+… ecran
+  fait en 13 s
+
+Échecs : 1 · À regarder : 0 · Non lancé : 0
+Relancer seulement ce qui a échoué : node _audit/audit.mjs --complet --pages=/ --seulement=fichiers,mesures
+Rapport : /home/claude/heartfulpictures-maquette/_audit/rapport/rapport.md (passe 20261130-172804-complet-partiel)

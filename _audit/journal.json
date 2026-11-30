@@ -87,6 +87,59 @@
       "effetsRetires": [],
       "grilleDispenses": {},
       "notes": "Photos du site actuel petites (584 à 1280 px, originaux Google Sites) : affichées à leur taille, aucune image Grok (photographe). Classement des photos par rassemblement retrouvé par empreinte visuelle et ordre de la page. Audits longs (13 à 20 min par passe) : ce sont eux qui ont pris l'essentiel de l'heure d'audit."
+    },
+    {
+      "version": 2,
+      "skill": "v11.1.1",
+      "perimetre": [
+        "accueil",
+        "retreats-events",
+        "soul-portraits",
+        "love-weddings",
+        "contact",
+        "404"
+      ],
+      "etapes": [
+        {
+          "etape": "audit UX et design (doc)",
+          "budget": 20,
+          "debut": "2026-11-30T17:34:00+01:00",
+          "fin": "2026-11-30T17:52:00+01:00"
+        },
+        {
+          "etape": "corrections v2 : visionneuse, cartes, cercle, planches, finitions",
+          "budget": 60,
+          "debut": "2026-11-30T17:53:00+01:00",
+          "fin": "2026-11-30T18:01:00+01:00"
+        },
+        {
+          "etape": "audit standard et corrections",
+          "budget": 30,
+          "debut": "2026-11-30T18:01:00+01:00",
+          "fin": "2026-11-30T18:43:00+01:00"
+        },
+        {
+          "etape": "livraison",
+          "budget": 5,
+          "debut": "2026-11-30T18:43:00+01:00",
+          "fin": "2026-11-30T18:46:00+01:00"
+        }
+      ],
+      "attentes": [],
+      "allersRetours": 1,
+      "modules": [],
+      "audit": {
+        "niveau": "standard + passe des formats",
+        "echecsPremierPassage": 16,
+        "relances": 2,
+        "corrections": [
+          "photos du cercle sans lien (zones tactiles à 320 px), bouton pour ouvrir le cercle",
+          "diaporamas du centre et du regard qui démarrent après l'ouverture"
+        ]
+      },
+      "effetsRetires": [],
+      "grilleDispenses": {},
+      "notes": "v2 demandée après l'audit UX (3,4/5)."
     }
   ]
 }

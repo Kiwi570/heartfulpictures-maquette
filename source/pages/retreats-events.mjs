@@ -1,16 +1,40 @@
 /* Retreats & Events : grand titre puis bande de photos qui glisse au défilement (« bande-film »),
-   puis les quatorze rassemblements, chacun avec ses photos à leur proportion d'origine et son témoignage. */
+   pourquoi ces événements, puis quatorze cartes : chacune ouvre les photos de son rassemblement en plein écran
+   (visionneuse). Sans JavaScript, les vignettes de chaque rassemblement restent visibles sous sa carte. */
 import { html } from '../../outils/gabarit.mjs';
-import { photo, rangees } from '../gabarits/photos.mjs';
+import { photo, ouvrir, grande } from '../gabarits/photos.mjs';
 
 export const page = { cle: 'retreats-events', fichier: 'retreats-events', imagePartage: 'ev/23-960.webp' };
 
-const BANDE = ['ev/23', 'ev/56', 'ev/6', 'ev/55', 'ev/45', 'ev/27', 'ev/16', 'ev/62', 'ev/33', 'ev/3', 'ev/22'];
+const BANDE = ['ev/23', 'ev/57', 'ev/6', 'ev/32', 'ev/45', 'ev/26', 'ev/19', 'ev/65', 'ev/33', 'ev/3', 'ev/21', 'ev/61'];
+
+function carte(c, r, i, T) {
+  const t = r.temoignage ? T[r.temoignage] : null;
+  const legende = `${r.nom}${r.annee ? ` ${r.annee}` : ''}`;
+  return html`<li class="carte-ev" id="${r.cle}">
+  <div class="carte-ev-corps" data-anime>
+    <a class="carte-ev-lien" href="${grande(c, r.photos[0])}" data-ouvre-groupe="${r.cle}" data-sans-transition aria-label="${c.s('retreats.liste.voir')}: ${legende}">
+      ${photo(c, r.couverture, { ratio: '4 / 5', classe: 'carte-ev-photo', sizes: '(max-width: 760px) 92vw, (max-width: 1100px) 45vw, 30vw', alt: '' })}
+      <span class="carte-ev-nombre">${r.photos.length} ${c.t('retreats.photos')}</span>
+    </a>
+    <div class="carte-ev-texte">
+      <span class="carte-ev-num">${String(i + 1).padStart(2, '0')}</span>
+      <h3>${r.nom}</h3>
+      ${r.annee ? html`<p class="carte-ev-annee">${r.annee}</p>` : ''}
+      ${t ? html`<blockquote class="carte-ev-mot"><p>“${t.extrait}”</p><footer>${t.auteur}${t.original ? html` · ${c.t('retreats.liste.traduit')}` : ''}</footer></blockquote>` : ''}
+    </div>
+    <ul class="carte-ev-photos" aria-label="${c.s('retreats.liste.photosDe')} ${legende}">
+      ${r.photos.map((n) => html`<li>${ouvrir(c, n, r.cle, photo(c, n, { ratio: '1 / 1', sizes: '120px' }), { legende })}</li>`)}
+    </ul>
+  </div>
+</li>`;
+}
 
 export default (c) => {
   const R = c.donnees.rassemblements;
   const T = c.donnees.temoignages;
   const A = c.donnees['rassemblements-autres'];
+  const plus = { cle: 'more', nom: c.s('retreats.plus.titre'), annee: '', temoignage: null, couverture: A.couverture, photos: [...A.plus, ...A.intro] };
   return html`
 <section class="page-ouverture ouverture-retraites" id="debut">
   <div class="conteneur page-tete-texte">
@@ -26,8 +50,8 @@ export default (c) => {
       </div>
     </div>
   </div>
-  <div class="bande" data-effet="bande-film" data-iris-centre role="img" aria-label="${c.s('retreats.bande')}">
-    <div class="bande-piste">${BANDE.map((n, i) => photo(c, n, { sizes: '(max-width: 760px) 40vw, 22vw', alt: '', priorite: i < 5 }))}</div>
+  <div class="bande" data-effet="bande-film" data-iris-centre>
+    <div class="bande-piste">${BANDE.map((n, i) => ouvrir(c, n, 'bande', photo(c, n, { sizes: '(max-width: 760px) 40vw, 22vw', priorite: i < 5 })))}</div>
   </div>
 </section>
 
@@ -36,39 +60,23 @@ export default (c) => {
     <div>
       <p class="surtitre" data-anime>${c.t('retreats.pourquoi.surtitre')}</p>
       <h2 class="titre-section" data-anime="lignes">${c.tb('retreats.pourquoi.titre')}</h2>
+      <p class="texte-doux" data-anime>${c.t('retreats.pourquoi.texte')}</p>
       <p class="prix-note" data-anime><strong>${c.t('retreats.pourquoi.prix')}</strong><span>${c.t('retreats.pourquoi.prixDetail')}</span></p>
-      ${photo(c, 'ev/7', { classe: 'pourquoi-photo', sizes: '(max-width: 760px) 80vw, 360px', attrs: 'data-fx="parallaxe" data-fx-force="8"' })}
     </div>
-    <div class="texte-large">
-      <p data-anime>${c.t('retreats.pourquoi.texte')}</p>
-      <ul class="puces" data-anime="cascade" aria-label="${c.s('retreats.liste.aller')}">
-        ${R.map((r) => html`<li><a href="#${r.cle}">${r.nom}${r.annee ? ` ${r.annee}` : ''}</a></li>`)}
-      </ul>
-    </div>
+    ${ouvrir(c, 'ev/41', 'pourquoi', photo(c, 'ev/41', { sizes: '(max-width: 760px) 92vw, 44vw', attrs: 'data-anime="rideau"' }), { classe: 'pourquoi-lien' })}
   </div>
 </section>
 
-${R.map((r, i) => html`<section class="rassemblement conteneur" id="${r.cle}">
-  <div class="rassemblement-tete">
-    <span class="rassemblement-num">${String(i + 1).padStart(2, '0')}</span>
-    <h2 data-anime="lignes">${r.nom}</h2>
-    <span class="rassemblement-meta">${r.annee ? `${r.annee} · ` : ''}${r.photos.length} ${c.t('retreats.photos')}</span>
+<section class="bloc conteneur" id="gatherings">
+  <div class="cartes-tete">
+    <p class="surtitre" data-anime>${c.t('retreats.liste.surtitre')}</p>
+    <h2 class="titre-section" data-anime="lignes">${c.tb('retreats.liste.titre')}</h2>
+    <p class="texte-doux" data-anime>${c.t('retreats.liste.texte')}</p>
   </div>
-  ${r.temoignage ? html`<figure class="rassemblement-mot" data-anime>
-    <blockquote><p>“${T[r.temoignage].texte}”</p></blockquote>
-    ${T[r.temoignage].original ? html`<p class="mot-original" lang="nl">${T[r.temoignage].original}</p>` : ''}
-    <figcaption><strong>${T[r.temoignage].auteur}</strong>${T[r.temoignage].original ? html`<span>${c.t('commun.traduit')}</span>` : ''}</figcaption>
-  </figure>` : ''}
-  ${rangees(c, r.photos)}
-</section>`)}
-
-<section class="rassemblement conteneur" id="more">
-  <div class="rassemblement-tete">
-    <span class="rassemblement-num">+</span>
-    <h2 data-anime="lignes">${c.tb('retreats.plus.titre')}</h2>
-    <span class="rassemblement-meta">${c.t('retreats.plus.texte')}</span>
-  </div>
-  ${rangees(c, [...A.plus, ...A.intro])}
+  <ul class="cartes-ev">
+    ${R.map((r, i) => carte(c, r, i, T))}
+    ${carte(c, plus, R.length, T)}
+  </ul>
 </section>
 
 <section class="fin clair" id="fin">
@@ -81,7 +89,7 @@ ${R.map((r, i) => html`<section class="rassemblement conteneur" id="${r.cle}">
         <a class="bouton bouton--contour" href="${c.site.contact.whatsapp}" target="_blank" rel="noopener">${c.t('commun.whatsapp')} ${c.site.contact.telephone}<span class="visuellement-cache"> ${c.t('commun.nouvelOnglet')}</span></a>
       </p>
     </div>
-    ${photo(c, 'ev/45', { classe: 'fin-photo', sizes: '(max-width: 760px) 92vw, 40vw', attrs: 'data-anime="rideau"' })}
+    ${ouvrir(c, 'ev/15', 'fin', photo(c, 'ev/15', { classe: 'fin-photo', sizes: '(max-width: 760px) 92vw, 40vw', attrs: 'data-anime="rideau"' }))}
   </div>
 </section>
 `;

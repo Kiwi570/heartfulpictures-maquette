@@ -151,6 +151,15 @@ ${contenu}
 </main>
 ${pied(c)}
 ${barre(c)}
+<div class="visionneuse" data-visionneuse data-recouvrement data-gouttiere="#0D0907" role="dialog" aria-modal="true" aria-label="${c.s('commun.visionneuse')}" hidden>
+  <figure class="vis-cadre">
+    <img class="vis-image" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="">
+    <figcaption class="vis-legende"><span class="vis-texte"></span><span class="vis-compteur" aria-live="polite"></span></figcaption>
+  </figure>
+  <button type="button" class="vis-bouton vis-prec" aria-label="${c.s('commun.precedente')}"><span aria-hidden="true">←</span></button>
+  <button type="button" class="vis-bouton vis-suiv" aria-label="${c.s('commun.suivante')}"><span aria-hidden="true">→</span></button>
+  <button type="button" class="vis-bouton vis-fermer" aria-label="${c.s('commun.fermer')}"><span aria-hidden="true">×</span></button>
+</div>
 </body>
 </html>`;
 }

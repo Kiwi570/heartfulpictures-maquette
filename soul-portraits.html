@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-v="1">
+<html lang="en" data-v="2">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -35,14 +35,14 @@ setTimeout(function () { if (!d.classList.contains('demarre')) d.classList.add('
 })();</script>
 <link rel="preload" href="/assets/fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/socle.css?v=1">
-<link rel="stylesheet" href="/assets/css/site.css?v=1">
-<link rel="modulepreload" href="/assets/js/site.js?v=1">
-<link rel="modulepreload" href="/assets/js/socle/index.js?v=1">
+<link rel="stylesheet" href="/assets/css/socle.css?v=2">
+<link rel="stylesheet" href="/assets/css/site.css?v=2">
+<link rel="modulepreload" href="/assets/js/site.js?v=2">
+<link rel="modulepreload" href="/assets/js/socle/index.js?v=2">
 <script src="/assets/vendor/gsap.min.js" defer></script>
 <script src="/assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="/assets/vendor/SplitText.min.js" defer></script>
-<script type="module" src="/assets/js/site.js?v=1"></script>
+<script type="module" src="/assets/js/site.js?v=2"></script>
 <meta name="theme-color" content="#17110E">
 <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
@@ -118,12 +118,23 @@ setTimeout(function () { if (!d.classList.contains('demarre')) d.classList.add('
       </div>
     </div>
   </div>
-  <div class="regard" data-effet="regard">
-    <figure class="media regard-cercle" data-iris-centre style="--cadrage:49% 50%">
+  <div class="regard" data-effet="regard" data-iris-centre>
+    <div class="regard-cercle">
+      <figure class="media regard-photo actif" style="--cadrage:49% 50%">
   <picture>
     <img src="/assets/images/portraits/sp4-1280.webp" srcset="/assets/images/portraits/sp4-480.webp 480w, /assets/images/portraits/sp4-1280.webp 1280w" sizes="(max-width: 760px) 92vw, 46vw" alt="Smiling girl with blue eyes" width="1280" height="963" fetchpriority="high" loading="eager" decoding="async">
   </picture>
+</figure><figure class="media regard-photo" style="--cadrage:43% 36%">
+  <picture>
+    <img src="/assets/images/portraits/sp0-1280.webp" srcset="/assets/images/portraits/sp0-480.webp 480w, /assets/images/portraits/sp0-1280.webp 1280w" sizes="(max-width: 760px) 92vw, 46vw" alt="Portrait of a young man in soft light" width="1280" height="857" loading="lazy" decoding="async">
+  </picture>
+</figure><figure class="media regard-photo" style="--cadrage:58% 44%">
+  <picture>
+    <img src="/assets/images/portraits/sp3-1280.webp" srcset="/assets/images/portraits/sp3-480.webp 480w, /assets/images/portraits/sp3-1280.webp 1280w" sizes="(max-width: 760px) 92vw, 46vw" alt="A mother breastfeeding her baby" width="1280" height="963" loading="lazy" decoding="async">
+  </picture>
 </figure>
+    </div>
+    <span class="regard-anneau" aria-hidden="true"></span>
   </div>
 </section>
 <section class="texte-clair clair" id="what">
@@ -147,75 +158,59 @@ setTimeout(function () { if (!d.classList.contains('demarre')) d.classList.add('
 <section class="bloc conteneur" id="portraits">
   <p class="surtitre" data-anime>Portraits</p>
   <h2 class="titre-section" data-anime="lignes">Behind <em>the surface</em></h2>
-  <div class="rangees" data-anime="cascade"><div class="rangee-case" style="--r:1.541"><figure class="media " style="--cadrage:49% 46%;aspect-ratio:1162 / 754">
+  <div class="planche" data-anime="cascade"><a class="ouvre case case--h" href="/assets/images/portraits/sp7-960.webp" data-groupe="portraits" data-legende="Young woman in lamplight" data-sans-transition aria-label="Open the photo: Young woman in lamplight"><figure class="media " style="--cadrage:49% 46%">
   <picture>
-    <img src="/assets/images/portraits/sp7-960.webp" srcset="/assets/images/portraits/sp7-480.webp 480w, /assets/images/portraits/sp7-960.webp 960w" sizes="(max-width: 760px) 60vw, 36vw" alt="Young woman in lamplight" width="960" height="623" loading="lazy" decoding="async">
+    <img src="/assets/images/portraits/sp7-960.webp" srcset="/assets/images/portraits/sp7-480.webp 480w, /assets/images/portraits/sp7-960.webp 960w" sizes="(max-width: 760px) 92vw, 50vw" alt="Young woman in lamplight" width="960" height="623" loading="lazy" decoding="async">
   </picture>
-</figure></div><div class="rangee-case" style="--r:1.329"><figure class="media " style="--cadrage:58% 44%;aspect-ratio:1280 / 963">
+</figure></a><a class="ouvre case case--h" href="/assets/images/portraits/sp10-960.webp" data-groupe="portraits" data-legende="Black and white portrait of a young man" data-sans-transition aria-label="Open the photo: Black and white portrait of a young man"><figure class="media " style="--cadrage:60% 43%">
   <picture>
-    <img src="/assets/images/portraits/sp3-1280.webp" srcset="/assets/images/portraits/sp3-480.webp 480w, /assets/images/portraits/sp3-1280.webp 1280w" sizes="(max-width: 760px) 60vw, 36vw" alt="A mother breastfeeding her baby" width="1280" height="963" loading="lazy" decoding="async">
+    <img src="/assets/images/portraits/sp10-960.webp" srcset="/assets/images/portraits/sp10-480.webp 480w, /assets/images/portraits/sp10-960.webp 960w" sizes="(max-width: 760px) 92vw, 50vw" alt="Black and white portrait of a young man" width="960" height="623" loading="lazy" decoding="async">
   </picture>
-</figure></div><div class="rangee-case" style="--r:1.540"><figure class="media " style="--cadrage:60% 43%;aspect-ratio:1024 / 665">
+</figure></a><a class="ouvre case case--v" href="/assets/images/portraits/sp18-691.webp" data-groupe="portraits" data-legende="Woman in golden evening light" data-sans-transition aria-label="Open the photo: Woman in golden evening light"><figure class="media " style="--cadrage:54% 34%">
   <picture>
-    <img src="/assets/images/portraits/sp10-960.webp" srcset="/assets/images/portraits/sp10-480.webp 480w, /assets/images/portraits/sp10-960.webp 960w" sizes="(max-width: 760px) 60vw, 36vw" alt="Black and white portrait of a young man" width="960" height="623" loading="lazy" decoding="async">
+    <img src="/assets/images/portraits/sp18-691.webp" srcset="/assets/images/portraits/sp18-480.webp 480w, /assets/images/portraits/sp18-691.webp 691w" sizes="(max-width: 760px) 46vw, 25vw" alt="Woman in golden evening light" width="691" height="685" loading="lazy" decoding="async">
   </picture>
-</figure></div><div class="rangee-case" style="--r:1.009"><figure class="media " style="--cadrage:54% 34%;aspect-ratio:691 / 685">
+</figure></a><a class="ouvre case case--h" href="/assets/images/portraits/sp8-960.webp" data-groupe="portraits" data-legende="Woman among white flowers" data-sans-transition aria-label="Open the photo: Woman among white flowers"><figure class="media " style="--cadrage:49% 35%">
   <picture>
-    <img src="/assets/images/portraits/sp18-691.webp" srcset="/assets/images/portraits/sp18-480.webp 480w, /assets/images/portraits/sp18-691.webp 691w" sizes="(max-width: 760px) 60vw, 36vw" alt="Woman in golden evening light" width="691" height="685" loading="lazy" decoding="async">
+    <img src="/assets/images/portraits/sp8-960.webp" srcset="/assets/images/portraits/sp8-480.webp 480w, /assets/images/portraits/sp8-960.webp 960w" sizes="(max-width: 760px) 92vw, 50vw" alt="Woman among white flowers" width="960" height="514" loading="lazy" decoding="async">
   </picture>
-</figure></div><div class="rangee-case" style="--r:1.869"><figure class="media " style="--cadrage:49% 35%;aspect-ratio:1200 / 642">
+</figure></a><a class="ouvre case case--h" href="/assets/images/portraits/sp11-960.webp" data-groupe="portraits" data-legende="Close portrait of a woman with freckles" data-sans-transition aria-label="Open the photo: Close portrait of a woman with freckles"><figure class="media " style="--cadrage:37% 41%">
   <picture>
-    <img src="/assets/images/portraits/sp8-960.webp" srcset="/assets/images/portraits/sp8-480.webp 480w, /assets/images/portraits/sp8-960.webp 960w" sizes="(max-width: 760px) 60vw, 36vw" alt="Woman among white flowers" width="960" height="514" loading="lazy" decoding="async">
+    <img src="/assets/images/portraits/sp11-960.webp" srcset="/assets/images/portraits/sp11-480.webp 480w, /assets/images/portraits/sp11-960.webp 960w" sizes="(max-width: 760px) 92vw, 50vw" alt="Close portrait of a woman with freckles" width="960" height="623" loading="lazy" decoding="async">
   </picture>
-</figure></div><div class="rangee-case" style="--r:1.541"><figure class="media " style="--cadrage:37% 41%;aspect-ratio:1000 / 649">
+</figure></a><a class="ouvre case case--v" href="/assets/images/portraits/sp23-602.webp" data-groupe="portraits" data-legende="Woman laughing with a white cat, black and white" data-sans-transition aria-label="Open the photo: Woman laughing with a white cat, black and white"><figure class="media " style="--cadrage:57% 37%">
   <picture>
-    <img src="/assets/images/portraits/sp11-960.webp" srcset="/assets/images/portraits/sp11-480.webp 480w, /assets/images/portraits/sp11-960.webp 960w" sizes="(max-width: 760px) 60vw, 36vw" alt="Close portrait of a woman with freckles" width="960" height="623" loading="lazy" decoding="async">
+    <img src="/assets/images/portraits/sp23-602.webp" srcset="/assets/images/portraits/sp23-480.webp 480w, /assets/images/portraits/sp23-602.webp 602w" sizes="(max-width: 760px) 46vw, 25vw" alt="Woman laughing with a white cat, black and white" width="602" height="602" loading="lazy" decoding="async">
   </picture>
-</figure></div><div class="rangee-case" style="--r:2.080"><figure class="media " style="--cadrage:46% 40%;aspect-ratio:1200 / 577">
+</figure></a><a class="ouvre case case--h" href="/assets/images/portraits/sp12-960.webp" data-groupe="portraits" data-legende="Man in profile, dark background" data-sans-transition aria-label="Open the photo: Man in profile, dark background"><figure class="media " style="--cadrage:47% 26%">
   <picture>
-    <img src="/assets/images/portraits/sp9-960.webp" srcset="/assets/images/portraits/sp9-480.webp 480w, /assets/images/portraits/sp9-960.webp 960w" sizes="(max-width: 760px) 60vw, 36vw" alt="Mother touching her daughter’s hair" width="960" height="462" loading="lazy" decoding="async">
+    <img src="/assets/images/portraits/sp12-960.webp" srcset="/assets/images/portraits/sp12-480.webp 480w, /assets/images/portraits/sp12-960.webp 960w" sizes="(max-width: 760px) 92vw, 50vw" alt="Man in profile, dark background" width="960" height="623" loading="lazy" decoding="async">
   </picture>
-</figure></div><div class="rangee-case" style="--r:1.000"><figure class="media " style="--cadrage:57% 37%;aspect-ratio:602 / 602">
+</figure></a><a class="ouvre case case--h" href="/assets/images/portraits/sp6-960.webp" data-groupe="portraits" data-legende="Man in white leaning on a tree" data-sans-transition aria-label="Open the photo: Man in white leaning on a tree"><figure class="media " style="--cadrage:48% 41%">
   <picture>
-    <img src="/assets/images/portraits/sp23-602.webp" srcset="/assets/images/portraits/sp23-480.webp 480w, /assets/images/portraits/sp23-602.webp 602w" sizes="(max-width: 760px) 60vw, 36vw" alt="Woman laughing with a white cat, black and white" width="602" height="602" loading="lazy" decoding="async">
+    <img src="/assets/images/portraits/sp6-960.webp" srcset="/assets/images/portraits/sp6-480.webp 480w, /assets/images/portraits/sp6-960.webp 960w" sizes="(max-width: 760px) 92vw, 50vw" alt="Man in white leaning on a tree" width="960" height="596" loading="lazy" decoding="async">
   </picture>
-</figure></div><div class="rangee-case" style="--r:1.541"><figure class="media " style="--cadrage:47% 26%;aspect-ratio:1000 / 649">
+</figure></a><a class="ouvre case case--v" href="/assets/images/portraits/sp2-960.webp" data-groupe="portraits" data-legende="Portrait in deep red evening light" data-sans-transition aria-label="Open the photo: Portrait in deep red evening light"><figure class="media " style="--cadrage:52% 34%">
   <picture>
-    <img src="/assets/images/portraits/sp12-960.webp" srcset="/assets/images/portraits/sp12-480.webp 480w, /assets/images/portraits/sp12-960.webp 960w" sizes="(max-width: 760px) 60vw, 36vw" alt="Man in profile, dark background" width="960" height="623" loading="lazy" decoding="async">
+    <img src="/assets/images/portraits/sp2-960.webp" srcset="/assets/images/portraits/sp2-480.webp 480w, /assets/images/portraits/sp2-960.webp 960w" sizes="(max-width: 760px) 46vw, 25vw" alt="Portrait in deep red evening light" width="960" height="949" loading="lazy" decoding="async">
   </picture>
-</figure></div><div class="rangee-case" style="--r:1.611"><figure class="media " style="--cadrage:48% 41%;aspect-ratio:1200 / 745">
+</figure></a><a class="ouvre case case--h" href="/assets/images/divers/hp2-1200.webp" data-groupe="portraits" data-legende="Woman with red dreadlocks dancing" data-sans-transition aria-label="Open the photo: Woman with red dreadlocks dancing"><figure class="media " style="--cadrage:47% 52%">
   <picture>
-    <img src="/assets/images/portraits/sp6-960.webp" srcset="/assets/images/portraits/sp6-480.webp 480w, /assets/images/portraits/sp6-960.webp 960w" sizes="(max-width: 760px) 60vw, 36vw" alt="Man in white leaning on a tree" width="960" height="596" loading="lazy" decoding="async">
+    <img src="/assets/images/divers/hp2-1200.webp" srcset="/assets/images/divers/hp2-480.webp 480w, /assets/images/divers/hp2-1200.webp 1200w" sizes="(max-width: 760px) 92vw, 50vw" alt="Woman with red dreadlocks dancing" width="1200" height="801" loading="lazy" decoding="async">
   </picture>
-</figure></div><div class="rangee-case" style="--r:1.494"><figure class="media " style="--cadrage:43% 36%;aspect-ratio:2000 / 1339">
+</figure></a><a class="ouvre case case--v" href="/assets/images/portraits/sp14-685.webp" data-groupe="portraits" data-legende="Mother and laughing toddler, black and white" data-sans-transition aria-label="Open the photo: Mother and laughing toddler, black and white"><figure class="media " style="--cadrage:50% 37%">
   <picture>
-    <img src="/assets/images/portraits/sp0-1280.webp" srcset="/assets/images/portraits/sp0-480.webp 480w, /assets/images/portraits/sp0-1280.webp 1280w" sizes="(max-width: 760px) 60vw, 36vw" alt="Portrait of a young man in soft light" width="1280" height="857" loading="lazy" decoding="async">
+    <img src="/assets/images/portraits/sp14-685.webp" srcset="/assets/images/portraits/sp14-480.webp 480w, /assets/images/portraits/sp14-685.webp 685w" sizes="(max-width: 760px) 46vw, 25vw" alt="Mother and laughing toddler, black and white" width="685" height="841" loading="lazy" decoding="async">
   </picture>
-</figure></div><div class="rangee-case" style="--r:1.695"><figure class="media " style="--cadrage:52% 31%;aspect-ratio:900 / 531">
+</figure></a><a class="ouvre case case--h" href="/assets/images/portraits/sp24-440.webp" data-groupe="portraits" data-legende="Portrait of a young man in a dark sweater" data-sans-transition aria-label="Open the photo: Portrait of a young man in a dark sweater"><figure class="media " style="--cadrage:49% 32%">
   <picture>
-    <img src="/assets/images/portraits/sp17-900.webp" srcset="/assets/images/portraits/sp17-480.webp 480w, /assets/images/portraits/sp17-900.webp 900w" sizes="(max-width: 760px) 60vw, 36vw" alt="Father kissing his baby" width="900" height="531" loading="lazy" decoding="async">
+    <img src="/assets/images/portraits/sp24-440.webp" srcset="/assets/images/portraits/sp24-440.webp 440w" sizes="(max-width: 760px) 92vw, 50vw" alt="Portrait of a young man in a dark sweater" width="440" height="331" loading="lazy" decoding="async">
   </picture>
-</figure></div><div class="rangee-case" style="--r:1.012"><figure class="media " style="--cadrage:52% 34%;aspect-ratio:1280 / 1265">
+</figure></a><a class="ouvre case case--h" href="/assets/images/portraits/sp25-456.webp" data-groupe="portraits" data-legende="Young man lying beside his dog" data-sans-transition aria-label="Open the photo: Young man lying beside his dog"><figure class="media " style="--cadrage:50% 36%">
   <picture>
-    <img src="/assets/images/portraits/sp2-960.webp" srcset="/assets/images/portraits/sp2-480.webp 480w, /assets/images/portraits/sp2-960.webp 960w" sizes="(max-width: 760px) 60vw, 36vw" alt="Portrait in deep red evening light" width="960" height="949" loading="lazy" decoding="async">
+    <img src="/assets/images/portraits/sp25-456.webp" srcset="/assets/images/portraits/sp25-456.webp 456w" sizes="(max-width: 760px) 92vw, 50vw" alt="Young man lying beside his dog" width="456" height="296" loading="lazy" decoding="async">
   </picture>
-</figure></div><div class="rangee-case" style="--r:1.498"><figure class="media " style="--cadrage:47% 52%;aspect-ratio:1200 / 801">
-  <picture>
-    <img src="/assets/images/divers/hp2-1200.webp" srcset="/assets/images/divers/hp2-480.webp 480w, /assets/images/divers/hp2-1200.webp 1200w" sizes="(max-width: 760px) 60vw, 36vw" alt="Woman with red dreadlocks dancing" width="1200" height="801" loading="lazy" decoding="async">
-  </picture>
-</figure></div><div class="rangee-case" style="--r:0.815"><figure class="media " style="--cadrage:50% 37%;aspect-ratio:685 / 841">
-  <picture>
-    <img src="/assets/images/portraits/sp14-685.webp" srcset="/assets/images/portraits/sp14-480.webp 480w, /assets/images/portraits/sp14-685.webp 685w" sizes="(max-width: 760px) 60vw, 36vw" alt="Mother and laughing toddler, black and white" width="685" height="841" loading="lazy" decoding="async">
-  </picture>
-</figure></div><div class="rangee-case" style="--r:1.329"><figure class="media " style="--cadrage:49% 32%;aspect-ratio:440 / 331">
-  <picture>
-    <img src="/assets/images/portraits/sp24-440.webp" srcset="/assets/images/portraits/sp24-440.webp 440w" sizes="(max-width: 760px) 60vw, 36vw" alt="Portrait of a young man in a dark sweater" width="440" height="331" loading="lazy" decoding="async">
-  </picture>
-</figure></div><div class="rangee-case" style="--r:1.541"><figure class="media " style="--cadrage:50% 36%;aspect-ratio:456 / 296">
-  <picture>
-    <img src="/assets/images/portraits/sp25-456.webp" srcset="/assets/images/portraits/sp25-456.webp 456w" sizes="(max-width: 760px) 60vw, 36vw" alt="Young man lying beside his dog" width="456" height="296" loading="lazy" decoding="async">
-  </picture>
-</figure></div></div>
+</figure></a></div>
 </section>
 <section class="enfants fond-2" id="children">
   <div class="conteneur">
@@ -223,40 +218,40 @@ setTimeout(function () { if (!d.classList.contains('demarre')) d.classList.add('
     <blockquote class="enfants-citation" data-anime="mots"><p>Children are, with their natural authenticity and expression, one of my favourite subjects</p></blockquote>
     <p class="texte-doux" data-anime>(although it needs a bit more patience sometimes ;))</p>
   </div>
-  <div class="bande" data-effet="bande-film" data-sens="1" role="img" aria-label="Portraits of children, horizontal strip">
-    <div class="bande-piste"><figure class="media " style="--cadrage:56% 40%;aspect-ratio:534 / 691">
+  <div class="bande" data-effet="bande-film" data-sens="1">
+    <div class="bande-piste"><a class="ouvre" href="/assets/images/portraits/sp22-534.webp" data-groupe="enfants" data-legende="Girl in a colourful sun hat" data-sans-transition aria-label="Open the photo: Girl in a colourful sun hat"><figure class="media " style="--cadrage:56% 40%;aspect-ratio:534 / 691">
   <picture>
-    <img src="/assets/images/portraits/sp22-534.webp" srcset="/assets/images/portraits/sp22-480.webp 480w, /assets/images/portraits/sp22-534.webp 534w" sizes="(max-width: 760px) 50vw, 24vw" alt="" width="534" height="691" loading="lazy" decoding="async">
+    <img src="/assets/images/portraits/sp22-534.webp" srcset="/assets/images/portraits/sp22-480.webp 480w, /assets/images/portraits/sp22-534.webp 534w" sizes="(max-width: 760px) 50vw, 24vw" alt="Girl in a colourful sun hat" width="534" height="691" loading="lazy" decoding="async">
   </picture>
-</figure><figure class="media " style="--cadrage:32% 68%;aspect-ratio:971 / 630">
+</figure></a><a class="ouvre" href="/assets/images/portraits/sp13-960.webp" data-groupe="enfants" data-legende="Little girl stroking a white horse" data-sans-transition aria-label="Open the photo: Little girl stroking a white horse"><figure class="media " style="--cadrage:32% 68%;aspect-ratio:971 / 630">
   <picture>
-    <img src="/assets/images/portraits/sp13-960.webp" srcset="/assets/images/portraits/sp13-480.webp 480w, /assets/images/portraits/sp13-960.webp 960w" sizes="(max-width: 760px) 50vw, 24vw" alt="" width="960" height="623" loading="lazy" decoding="async">
+    <img src="/assets/images/portraits/sp13-960.webp" srcset="/assets/images/portraits/sp13-480.webp 480w, /assets/images/portraits/sp13-960.webp 960w" sizes="(max-width: 760px) 50vw, 24vw" alt="Little girl stroking a white horse" width="960" height="623" loading="lazy" decoding="async">
   </picture>
-</figure><figure class="media " style="--cadrage:53% 50%;aspect-ratio:701 / 530">
+</figure></a><a class="ouvre" href="/assets/images/portraits/sp21-701.webp" data-groupe="enfants" data-legende="Toddler, black and white" data-sans-transition aria-label="Open the photo: Toddler, black and white"><figure class="media " style="--cadrage:53% 50%;aspect-ratio:701 / 530">
   <picture>
-    <img src="/assets/images/portraits/sp21-701.webp" srcset="/assets/images/portraits/sp21-480.webp 480w, /assets/images/portraits/sp21-701.webp 701w" sizes="(max-width: 760px) 50vw, 24vw" alt="" width="701" height="530" loading="lazy" decoding="async">
+    <img src="/assets/images/portraits/sp21-701.webp" srcset="/assets/images/portraits/sp21-480.webp 480w, /assets/images/portraits/sp21-701.webp 701w" sizes="(max-width: 760px) 50vw, 24vw" alt="Toddler, black and white" width="701" height="530" loading="lazy" decoding="async">
   </picture>
-</figure><figure class="media " style="--cadrage:58% 32%;aspect-ratio:863 / 576">
+</figure></a><a class="ouvre" href="/assets/images/portraits/sp16-863.webp" data-groupe="enfants" data-legende="Girl in a pink dress in tall grass" data-sans-transition aria-label="Open the photo: Girl in a pink dress in tall grass"><figure class="media " style="--cadrage:58% 32%;aspect-ratio:863 / 576">
   <picture>
-    <img src="/assets/images/portraits/sp16-863.webp" srcset="/assets/images/portraits/sp16-480.webp 480w, /assets/images/portraits/sp16-863.webp 863w" sizes="(max-width: 760px) 50vw, 24vw" alt="" width="863" height="576" loading="lazy" decoding="async">
+    <img src="/assets/images/portraits/sp16-863.webp" srcset="/assets/images/portraits/sp16-480.webp 480w, /assets/images/portraits/sp16-863.webp 863w" sizes="(max-width: 760px) 50vw, 24vw" alt="Girl in a pink dress in tall grass" width="863" height="576" loading="lazy" decoding="async">
   </picture>
-</figure><figure class="media " style="--cadrage:58% 43%;aspect-ratio:1200 / 801">
+</figure></a><a class="ouvre" href="/assets/images/divers/hp3-1200.webp" data-groupe="enfants" data-legende="Girl with a jewelled headband" data-sans-transition aria-label="Open the photo: Girl with a jewelled headband"><figure class="media " style="--cadrage:58% 43%;aspect-ratio:1200 / 801">
   <picture>
-    <img src="/assets/images/divers/hp3-1200.webp" srcset="/assets/images/divers/hp3-480.webp 480w, /assets/images/divers/hp3-1200.webp 1200w" sizes="(max-width: 760px) 50vw, 24vw" alt="" width="1200" height="801" loading="lazy" decoding="async">
+    <img src="/assets/images/divers/hp3-1200.webp" srcset="/assets/images/divers/hp3-480.webp 480w, /assets/images/divers/hp3-1200.webp 1200w" sizes="(max-width: 760px) 50vw, 24vw" alt="Girl with a jewelled headband" width="1200" height="801" loading="lazy" decoding="async">
   </picture>
-</figure><figure class="media " style="--cadrage:46% 39%;aspect-ratio:766 / 579">
+</figure></a><a class="ouvre" href="/assets/images/portraits/sp19-766.webp" data-groupe="enfants" data-legende="Laughing girl, black and white" data-sans-transition aria-label="Open the photo: Laughing girl, black and white"><figure class="media " style="--cadrage:46% 39%;aspect-ratio:766 / 579">
   <picture>
-    <img src="/assets/images/portraits/sp19-766.webp" srcset="/assets/images/portraits/sp19-480.webp 480w, /assets/images/portraits/sp19-766.webp 766w" sizes="(max-width: 760px) 50vw, 24vw" alt="" width="766" height="579" loading="lazy" decoding="async">
+    <img src="/assets/images/portraits/sp19-766.webp" srcset="/assets/images/portraits/sp19-480.webp 480w, /assets/images/portraits/sp19-766.webp 766w" sizes="(max-width: 760px) 50vw, 24vw" alt="Laughing girl, black and white" width="766" height="579" loading="lazy" decoding="async">
   </picture>
-</figure><figure class="media " style="--cadrage:58% 42%;aspect-ratio:800 / 519">
+</figure></a><a class="ouvre" href="/assets/images/portraits/sp20-800.webp" data-groupe="enfants" data-legende="Little boy with a yellow ball" data-sans-transition aria-label="Open the photo: Little boy with a yellow ball"><figure class="media " style="--cadrage:58% 42%;aspect-ratio:800 / 519">
   <picture>
-    <img src="/assets/images/portraits/sp20-800.webp" srcset="/assets/images/portraits/sp20-480.webp 480w, /assets/images/portraits/sp20-800.webp 800w" sizes="(max-width: 760px) 50vw, 24vw" alt="" width="800" height="519" loading="lazy" decoding="async">
+    <img src="/assets/images/portraits/sp20-800.webp" srcset="/assets/images/portraits/sp20-480.webp 480w, /assets/images/portraits/sp20-800.webp 800w" sizes="(max-width: 760px) 50vw, 24vw" alt="Little boy with a yellow ball" width="800" height="519" loading="lazy" decoding="async">
   </picture>
-</figure><figure class="media " style="--cadrage:51% 47%;aspect-ratio:900 / 596">
+</figure></a><a class="ouvre" href="/assets/images/portraits/sp15-900.webp" data-groupe="enfants" data-legende="Mother hugging her child in a fur coat" data-sans-transition aria-label="Open the photo: Mother hugging her child in a fur coat"><figure class="media " style="--cadrage:51% 47%;aspect-ratio:900 / 596">
   <picture>
-    <img src="/assets/images/portraits/sp15-900.webp" srcset="/assets/images/portraits/sp15-480.webp 480w, /assets/images/portraits/sp15-900.webp 900w" sizes="(max-width: 760px) 50vw, 24vw" alt="" width="900" height="596" loading="lazy" decoding="async">
+    <img src="/assets/images/portraits/sp15-900.webp" srcset="/assets/images/portraits/sp15-480.webp 480w, /assets/images/portraits/sp15-900.webp 900w" sizes="(max-width: 760px) 50vw, 24vw" alt="Mother hugging her child in a fur coat" width="900" height="596" loading="lazy" decoding="async">
   </picture>
-</figure></div>
+</figure></a></div>
   </div>
 </section>
 <section class="fin clair" id="fin">
@@ -269,11 +264,11 @@ setTimeout(function () { if (!d.classList.contains('demarre')) d.classList.add('
         <a class="bouton bouton--contour" href="https://wa.me/32456014515" target="_blank" rel="noopener">WhatsApp +32 456 01 45 15<span class="visuellement-cache"> (opens in a new tab)</span></a>
       </p>
     </div>
-    <figure class="media fin-photo" data-anime="rideau" style="--cadrage:58% 44%;aspect-ratio:1280 / 963">
+    <a class="ouvre" href="/assets/images/portraits/sp17-900.webp" data-groupe="fin" data-legende="Father kissing his baby" data-sans-transition aria-label="Open the photo: Father kissing his baby"><figure class="media fin-photo" data-anime="rideau" style="--cadrage:52% 31%;aspect-ratio:900 / 531">
   <picture>
-    <img src="/assets/images/portraits/sp3-1280.webp" srcset="/assets/images/portraits/sp3-480.webp 480w, /assets/images/portraits/sp3-1280.webp 1280w" sizes="(max-width: 760px) 92vw, 40vw" alt="A mother breastfeeding her baby" width="1280" height="963" loading="lazy" decoding="async">
+    <img src="/assets/images/portraits/sp17-900.webp" srcset="/assets/images/portraits/sp17-480.webp 480w, /assets/images/portraits/sp17-900.webp 900w" sizes="(max-width: 760px) 92vw, 40vw" alt="Father kissing his baby" width="900" height="531" loading="lazy" decoding="async">
   </picture>
-</figure>
+</figure></a>
   </div>
 </section>
 </main>
@@ -301,6 +296,15 @@ setTimeout(function () { if (!d.classList.contains('demarre')) d.classList.add('
 <div data-barre-fixe>
   <a class="bouton bouton--contour" href="https://wa.me/32456014515" target="_blank" rel="noopener">WhatsApp<span class="visuellement-cache"> (opens in a new tab)</span></a>
   <a class="bouton" href="/contact#write" data-libelle="Contact">Book a shoot</a>
+</div>
+<div class="visionneuse" data-visionneuse data-recouvrement data-gouttiere="#0D0907" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+  <figure class="vis-cadre">
+    <img class="vis-image" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="">
+    <figcaption class="vis-legende"><span class="vis-texte"></span><span class="vis-compteur" aria-live="polite"></span></figcaption>
+  </figure>
+  <button type="button" class="vis-bouton vis-prec" aria-label="Previous photo"><span aria-hidden="true">←</span></button>
+  <button type="button" class="vis-bouton vis-suiv" aria-label="Next photo"><span aria-hidden="true">→</span></button>
+  <button type="button" class="vis-bouton vis-fermer" aria-label="Close"><span aria-hidden="true">×</span></button>
 </div>
 </body>
 </html>

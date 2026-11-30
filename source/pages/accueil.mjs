@@ -2,11 +2,12 @@
    dans l'ouverture (« braises »), puis manifeste, quatre façons de travailler, index des rassemblements avec
    leur photo (« index-photo »), témoignages, la marche (section claire), Sofie, appel final (section claire). */
 import { html } from '../../outils/gabarit.mjs';
-import { photo, cercle } from '../gabarits/photos.mjs';
+import { photo, cercle, ouvrir } from '../gabarits/photos.mjs';
 
 export const page = { cle: 'accueil', fichier: 'index', imagePartage: 'ev/39-960.webp' };
 
-const CERCLE = ['ev/55', 'ev/56', 'portraits/sp7', 'ev/33', 'ev/24', 'divers/hp3', 'ev/50', 'ev/30', 'portraits/sp4', 'ev/61', 'ev/54', 'ev/48'];
+const CERCLE = ['ev/32', 'ev/57', 'portraits/sp7', 'ev/33', 'ev/24', 'divers/hp3', 'ev/50', 'ev/30', 'ev/53', 'ev/61', 'ev/54', 'ev/48'];
+const CENTRE = ['portraits/sp4', 'portraits/sp0', 'divers/hp2', 'ev/59'];
 
 export default (c) => {
   const T = c.donnees.temoignages;
@@ -24,7 +25,7 @@ export default (c) => {
       <p class="hero-info" data-info-cle>${c.t('accueil.hero.info')}</p>
     </div>
   </div>
-  <div class="hero-cercle">${cercle(c, CERCLE, c.s('accueil.hero.cercle'))}</div>
+  <div class="hero-cercle">${cercle(c, CERCLE, CENTRE)}</div>
 </section>
 
 <section class="manifeste conteneur" id="why">
@@ -33,7 +34,7 @@ export default (c) => {
     <blockquote class="manifeste-citation" data-anime="mots"><p>${c.t('accueil.manifeste.citation')}</p></blockquote>
     <p class="manifeste-p" data-anime>${c.t('accueil.manifeste.texte')}</p>
   </div>
-  ${photo(c, 'ev/39', { alt: c.s('accueil.manifeste.alt'), classe: 'manifeste-photo', sizes: '(max-width: 760px) 92vw, 46vw', attrs: 'data-anime="rideau"' })}
+  ${ouvrir(c, 'ev/39', 'manifeste', photo(c, 'ev/39', { alt: c.s('accueil.manifeste.alt'), classe: 'manifeste-photo', sizes: '(max-width: 760px) 92vw, 46vw', attrs: 'data-anime="rideau"' }))}
 </section>
 
 <section class="travail fond-2" id="work">
@@ -78,7 +79,7 @@ export default (c) => {
   <div class="index">
     <ol class="index-liste" data-index>
       ${R.map((r, i) => html`<li class="index-ligne${i === 0 ? ' actif' : ''}" data-photo="${i}">
-        ${c.lien('retreats-events', { ancre: r.cle, classe: 'index-lien', texte: html`<span class="index-num">${String(i + 1).padStart(2, '0')}</span><span class="index-nom">${r.nom}</span><span class="index-annee">${r.annee}</span>` })}
+        ${c.lien('retreats-events', { ancre: r.cle, classe: 'index-lien', texte: html`<span class="index-num">${String(i + 1).padStart(2, '0')}</span><span class="index-nom">${r.nom}</span><span class="index-annee">${r.annee ? `${r.annee} · ` : ''}${r.photos.length} ${c.s('retreats.photos')}</span>` })}
         ${photo(c, r.couverture, { classe: 'index-mini', sizes: '96px', alt: '' })}
       </li>`)}
     </ol>
@@ -93,12 +94,21 @@ export default (c) => {
   <div class="conteneur">
     <p class="surtitre" data-anime>${c.t('accueil.mots.surtitre')}</p>
     <h2 class="titre-section mots-titre" data-anime="lignes">${c.tb('accueil.mots.titre')}</h2>
+    <figure class="mot-grand" data-anime>
+      ${photo(c, T.steven.photo, { ratio: '4 / 3', classe: 'mot-grand-photo', sizes: '(max-width: 760px) 92vw, 34vw', alt: '' })}
+      <div>
+        <blockquote><p>“${T.steven.texte}”</p></blockquote>
+        <figcaption><strong>${T.steven.auteur}</strong><span>${T.steven.contexte}</span></figcaption>
+      </div>
+    </figure>
     <div class="mots-grille" data-anime="cascade">
-      ${['steven', 'mystical', 'gwendolyn'].map((k) => html`<figure class="mot">
-        ${photo(c, T[k].photo, { ratio: '4 / 3', classe: 'mot-photo', sizes: '(max-width: 760px) 40vw, 18vw', alt: '' })}
-        <blockquote><p>“${T[k].texte}”</p></blockquote>
-        ${T[k].original ? html`<p class="mot-original" lang="nl" data-typo-ignorer>${T[k].original}</p>` : ''}
-        <figcaption><strong>${T[k].auteur}</strong><span>${T[k].contexte}${T[k].original ? html` · ${c.t('commun.traduit')}` : ''}</span></figcaption>
+      ${['mystical', 'gwendolyn'].map((k) => html`<figure class="mot">
+        ${photo(c, T[k].photo, { ratio: '4 / 3', classe: 'mot-photo', sizes: '(max-width: 760px) 40vw, 16vw', alt: '' })}
+        <div>
+          <blockquote><p>“${T[k].texte}”</p></blockquote>
+          <p class="mot-original" lang="nl" data-typo-ignorer>${T[k].original}</p>
+          <figcaption><strong>${T[k].auteur}</strong><span>${T[k].contexte} · ${c.t('commun.traduit')}</span></figcaption>
+        </div>
       </figure>`)}
     </div>
   </div>
@@ -159,7 +169,7 @@ export default (c) => {
         <a class="bouton bouton--contour" href="${c.site.contact.whatsapp}" target="_blank" rel="noopener">${c.t('commun.whatsapp')} ${c.site.contact.telephone}<span class="visuellement-cache"> ${c.t('commun.nouvelOnglet')}</span></a>
       </p>
     </div>
-    ${photo(c, 'ev/2', { classe: 'fin-photo', sizes: '(max-width: 760px) 92vw, 40vw', attrs: 'data-anime="rideau"' })}
+    ${ouvrir(c, 'ev/46', 'fin', photo(c, 'ev/46', { classe: 'fin-photo', sizes: '(max-width: 760px) 92vw, 40vw', attrs: 'data-anime="rideau"' }))}
   </div>
 </section>
 `;

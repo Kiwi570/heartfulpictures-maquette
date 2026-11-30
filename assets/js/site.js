@@ -1,7 +1,7 @@
 /* HeArtful pictures : effets propres au site. Le socle gère l'ouverture, les transitions, l'en-tête, le menu,
    les boucles, les mesures et la bibliothèque d'effets (posés par attributs dans les pages).
    Effets du plan (data-effet) : cercle, braises, index-photo, bande-film, regard, rapprochement, eventail, ruban-aime. */
-import { demarrer, boucle, versObjet, quand } from './socle/index.js?v=1';
+import { demarrer, boucle, versObjet, quand, bloquerDefilement, debloquerDefilement, suivre, lacher } from './socle/index.js?v=2';
 
 const gsap = window.gsap;
 const ST = window.ScrollTrigger;
@@ -9,15 +9,57 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const grand = () => window.matchMedia('(min-width: 761px)').matches;
 
-/* Cercle : l'anneau de photos tourne lentement (boucle à l'écran seulement) et se penche au défilement. */
+/* Cercle : l'anneau de photos tourne seul, se fait tourner à la main (glisser, avec de l'élan) et se penche au
+   défilement ; au centre, un grand portrait change toutes les trois secondes. Un toucher sans glisser ouvre la photo. */
+const VITESSE_BASE = 5; // degrés par seconde
 function cercle() {
   const el = $('.cercle');
   if (!el) return;
   const anneau = $('.cercle-anneau', el);
-  let angle = 0;
-  boucle(el, (dt) => {
-    angle = (angle + dt * 5) % 360;
+  const centre = $$('.centre-photo', el);
+  let angle = 0, vitesse = VITESSE_BASE, tenu = null, glisse = false, chrono = -5, ic = 0;
+  const angleDe = (e) => { const r = el.getBoundingClientRect(); return Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180 / Math.PI; };
+  el.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0) return;
+    tenu = { id: e.pointerId, a: angleDe(e), x: e.clientX, y: e.clientY, t: performance.now() };
+    glisse = false;
+  });
+  el.addEventListener('pointermove', (e) => {
+    if (!tenu || e.pointerId !== tenu.id) return;
+    if (!glisse && Math.hypot(e.clientX - tenu.x, e.clientY - tenu.y) > 6) {
+      glisse = true; el.classList.add('en-main');
+      try { el.setPointerCapture(e.pointerId); } catch {}
+    }
+    if (!glisse) return;
+    const a = angleDe(e), t = performance.now();
+    let d = a - tenu.a; if (d > 180) d -= 360; if (d < -180) d += 360;
+    angle += d;
+    const dt = Math.max(0.008, (t - tenu.t) / 1000);
+    vitesse = Math.max(-400, Math.min(400, d / dt));
+    tenu.a = a; tenu.t = t;
     anneau.style.transform = `rotate(${angle.toFixed(2)}deg)`;
+  });
+  const lacherCercle = () => { if (!tenu) return; tenu = null; el.classList.remove('en-main'); };
+  el.addEventListener('dragstart', (e) => e.preventDefault());
+  el.addEventListener('pointerup', lacherCercle);
+  el.addEventListener('pointercancel', lacherCercle);
+  /* Un glissement n'ouvre pas la photo sous le doigt. */
+  el.addEventListener('click', (e) => { if (glisse) { e.preventDefault(); e.stopPropagation(); glisse = false; } }, true);
+  boucle(el, (dt) => {
+    if (!tenu) {
+      vitesse += (VITESSE_BASE - vitesse) * Math.min(1, dt * 1.4);
+      angle = (angle + vitesse * dt) % 360;
+      anneau.style.transform = `rotate(${angle.toFixed(2)}deg)`;
+    }
+    if (centre.length > 1) {
+      chrono += dt;
+      if (chrono > 3.2) {
+        chrono = 0;
+        centre[ic].classList.remove('actif');
+        ic = (ic + 1) % centre.length;
+        centre[ic].classList.add('actif');
+      }
+    }
   });
   if (gsap && ST) {
     gsap.fromTo($('.cercle-inclinaison', el), { rotateX: 0, scale: 1 }, {
@@ -109,14 +151,118 @@ function bandes() {
   });
 }
 
-/* Regard : le portrait s'ouvre d'un cercle autour du visage jusqu'à l'image entière. */
+/* Regard : trois portraits se succèdent dans un cercle qui s'ouvre au défilement jusqu'à l'image entière. */
 function regard() {
+  const zone = $('.regard');
   const fig = $('.regard-cercle');
-  if (!fig || !gsap || !ST) return;
-  gsap.fromTo(fig, { '--r': '42%' }, {
-    '--r': '76%', ease: 'none',
-    scrollTrigger: { trigger: '.ouverture-portraits', start: 'top top', end: 'bottom top', scrub: true, invalidateOnRefresh: true },
+  if (!zone || !fig) return;
+  const photos = $$('.regard-photo', fig);
+  let chrono = -5, i = 0;
+  if (photos.length > 1) boucle(zone, (dt) => {
+    chrono += dt;
+    if (chrono < 3.4) return;
+    chrono = 0;
+    photos[i].classList.remove('actif');
+    i = (i + 1) % photos.length;
+    photos[i].classList.add('actif');
   });
+  if (!gsap || !ST) return;
+  const st = { trigger: '.ouverture-portraits', start: 'top top', end: 'bottom top', scrub: true, invalidateOnRefresh: true };
+  gsap.fromTo(fig, { '--r': '44%' }, { '--r': '76%', ease: 'none', scrollTrigger: st });
+  gsap.fromTo('.regard-anneau', { '--anneau': 0.88 }, { '--anneau': 1.5, ease: 'none', scrollTrigger: { ...st } });
+}
+
+/* Visionneuse : toute photo d'une galerie s'ouvre en plein écran ; on la parcourt en glissant, aux flèches
+   ou au clavier, Échap la ferme. Chaque photo a son lien direct (#voir=<groupe>/<rang>). */
+function visionneuse() {
+  const v = $('[data-visionneuse]');
+  if (!v) return;
+  const img = $('.vis-image', v), texte = $('.vis-texte', v), compteur = $('.vis-compteur', v);
+  const boutons = $$('button', v);
+  let liste = [], i = 0, retour = null, groupe = '';
+  const lien = (g, n) => `#voir=${encodeURIComponent(g)}/${n + 1}`;
+  const source = (a) => a.getAttribute('href') || a.dataset.src;
+  const membres = (g) => $$(`[data-groupe="${CSS.escape(g)}"]`).filter((x) => source(x));
+  const afficher = (sens = 0) => {
+    const a = liste[i];
+    if (!a) return;
+    const vignette = a.querySelector('img');
+    if (sens) { img.style.setProperty('--dx', `${sens * 28}px`); img.classList.add('change'); }
+    const suite = new Image();
+    suite.src = source(a);
+    const poser = () => {
+      img.src = suite.src;
+      img.alt = vignette ? vignette.alt || a.dataset.legende || '' : a.dataset.legende || '';
+      requestAnimationFrame(() => img.classList.remove('change'));
+    };
+    (suite.decode ? suite.decode() : Promise.resolve()).then(poser, poser);
+    texte.textContent = a.dataset.legende || '';
+    compteur.textContent = liste.length > 1 ? `${i + 1} / ${liste.length}` : '';
+    const prec = $('.vis-prec', v), suiv = $('.vis-suiv', v);
+    prec.hidden = suiv.hidden = liste.length < 2;
+    history.replaceState(history.state, '', lien(groupe, i));
+    /* Précharge la suivante. */
+    const n = liste[(i + 1) % liste.length];
+    if (n) { const p = new Image(); p.src = source(n); }
+  };
+  const ouvrirGroupe = (g, n, depuis) => {
+    liste = membres(g);
+    if (!liste.length) return false;
+    groupe = g; i = Math.max(0, Math.min(n, liste.length - 1)); retour = depuis || null;
+    v.hidden = false;
+    afficher(0);
+    requestAnimationFrame(() => v.classList.add('ouverte'));
+    bloquerDefilement('visionneuse');
+    suivre(v);
+    $('.vis-fermer', v).focus({ preventScroll: true });
+    return true;
+  };
+  const fermer = () => {
+    if (v.hidden) return;
+    v.classList.remove('ouverte');
+    debloquerDefilement('visionneuse');
+    lacher(v);
+    history.replaceState(history.state, '', location.pathname + location.search);
+    setTimeout(() => { v.hidden = true; img.removeAttribute('src'); }, 300);
+    if (retour) retour.focus({ preventScroll: true });
+  };
+  const aller = (d) => { if (liste.length < 2) return; i = (i + d + liste.length) % liste.length; afficher(d); };
+  document.addEventListener('click', (e) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const carte = e.target.closest('[data-ouvre-groupe]');
+    const a = carte || e.target.closest('a.ouvre[data-groupe], .cercle-place[data-groupe]');
+    if (!a) return;
+    const g = carte ? carte.dataset.ouvreGroupe : a.dataset.groupe;
+    const n = carte ? 0 : membres(g).indexOf(a);
+    if (ouvrirGroupe(g, n, a)) e.preventDefault();
+  });
+  $('.vis-fermer', v).addEventListener('click', fermer);
+  $('.vis-prec', v).addEventListener('click', () => aller(-1));
+  $('.vis-suiv', v).addEventListener('click', () => aller(1));
+  v.addEventListener('click', (e) => { if (e.target === v) fermer(); });
+  document.addEventListener('keydown', (e) => {
+    if (v.hidden) return;
+    if (e.key === 'Escape') { e.preventDefault(); fermer(); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); aller(1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); aller(-1); }
+    else if (e.key === 'Tab') {
+      const visibles = boutons.filter((b) => !b.hidden);
+      const k = visibles.indexOf(document.activeElement);
+      e.preventDefault();
+      visibles[(k + (e.shiftKey ? -1 : 1) + visibles.length) % visibles.length].focus();
+    }
+  });
+  let depart = null;
+  v.addEventListener('pointerdown', (e) => { depart = { x: e.clientX, y: e.clientY }; });
+  v.addEventListener('pointerup', (e) => {
+    if (!depart) return;
+    const dx = e.clientX - depart.x, dy = e.clientY - depart.y;
+    depart = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) aller(dx < 0 ? 1 : -1);
+  });
+  /* Lien direct vers une photo. */
+  const m = decodeURIComponent(location.hash).match(/^#voir=(.+)\/(\d+)$/);
+  if (m) quand('pret', () => ouvrirGroupe(m[1], +m[2] - 1, null));
 }
 
 /* Rapprochement : deux photos de mariage viennent se poser contre la danse du centre. */
@@ -164,6 +310,7 @@ demarrer({
     regard();
     rapprochement();
     eventail();
+    visionneuse();
     quand('pret', () => braises());
   },
   /* Intro (moins de 3 s) : l'anneau de points tourne, le nom se souligne, puis l'anneau glisse jusqu'à l'objet

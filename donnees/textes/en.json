@@ -22,7 +22,11 @@
     "logo": "HeArtful pictures, home",
     "nouvelOnglet": "(opens in a new tab)",
     "contactTitre": "Contact",
-    "traduit": "translated from Dutch"
+    "traduit": "translated from Dutch",
+    "ouvrirPhoto": "Open the photo",
+    "visionneuse": "Photo viewer",
+    "precedente": "Previous photo",
+    "suivante": "Next photo"
   },
   "pages": {
     "accueil": {
@@ -77,7 +81,8 @@
       "action": "Book a shoot",
       "secondaire": "See the gatherings",
       "info": "Freelance photographer since 2006",
-      "cercle": "Twelve photographs by Sofie Luyten, arranged in a circle"
+      "cercle": "Twelve photographs by Sofie Luyten, arranged in a circle",
+      "aide": "Spin the circle · open the photos"
     },
     "manifeste": {
       "surtitre": "Why I photograph",
@@ -122,7 +127,7 @@
     },
     "marche": {
       "surtitre": "How a soul-portrait begins",
-      "titre": "Before the shoot, <em>we go for a walk</em>",
+      "titre": "For a soul-portrait, <em>we start with a walk</em>",
       "texte": "A soul-portrait is a longer portrait shoot, for a meaningful or special time in your life.",
       "lien": "More about soul-portraits",
       "e1t": "A walk and a talk",
@@ -173,13 +178,17 @@
       "prixDetail": "especially for non-profit events"
     },
     "liste": {
-      "titre": "The gatherings",
-      "aller": "Go to a gathering"
+      "surtitre": "The gatherings",
+      "titre": "Fourteen circles, <em>open one</em>",
+      "texte": "Each card opens the photographs of that gathering, full screen. Swipe or use the arrows to go through them.",
+      "voir": "See the photographs",
+      "photosDe": "Photographs of",
+      "traduit": "translated from Dutch"
     },
-    "photos": "photographs",
+    "photos": "photos",
     "plus": {
-      "titre": "And more <em>circles</em>",
-      "texte": "Moments from other festival days."
+      "titre": "And more circles",
+      "texte": "Moments from other festival days"
     },
     "fin": {
       "titre": "Organising a <em>gathering</em>?",

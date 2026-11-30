@@ -2,7 +2,7 @@
   "nom": "HeArtful pictures",
   "adresse": "https://heartfulpictures-maquette.vercel.app",
   "siteActuel": "sites.google.com/view/heartfulpictures",
-  "version": 1,
+  "version": 2,
   "langues": ["en"],
   "navigation": ["accueil", "retreats-events", "soul-portraits", "love-weddings", "contact"],
   "actionEntete": { "page": "contact", "ancre": "write" },

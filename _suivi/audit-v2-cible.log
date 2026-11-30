@@ -1,0 +1,25 @@
+… fichiers
+  fait en 0 s
+… mesures
+  18/33
+  fait en 54 s
+… mesures:balayage
+  fait en 19 s
+… films
+  fait en 86 s
+… parcours:intro
+  fait en 39 s
+… parcours:menu
+  fait en 4 s
+… parcours:liens
+  fait en 116 s
+… parcours:hauteur
+  fait en 24 s
+… parcours:projet
+  fait en 64 s
+… mouvement
+  fait en 90 s
+
+Échecs : 1 · À regarder : 2 · Non lancé : 0
+Relancer seulement ce qui a échoué : node _audit/audit.mjs --pages=/ --seulement=fichiers,mesures
+Rapport : /home/claude/heartfulpictures-maquette/_audit/rapport/rapport.md (passe 20261130-171947-standard-cible-partiel)

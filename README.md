@@ -5,12 +5,13 @@ https://sites.google.com/view/heartfulpictures
 
 Adresse de la maquette : https://heartfulpictures-maquette.vercel.app
 
-## Ce que contient la v1
+## Ce que contient la maquette (v2)
 
 - **Accueil** : le cercle (ses photos posées en anneau autour du nom), manifeste, quatre façons de travailler ensemble, les 14 rassemblements photographiés (la photo suit le nom), trois témoignages, « Before the shoot, we go for a walk », Sofie, appel final.
-- **Retreats & Events** : les 14 rassemblements du site actuel, chacun avec ses photos et son témoignage.
-- **Soul-portraits** : ce qu'est un portrait d'âme, la galerie, les enfants.
+- **Retreats & Events** : les 14 rassemblements du site actuel en cartes ; chaque carte ouvre ses photos en plein écran, avec son témoignage.
+- **Soul-portraits** : ce qu'est un portrait d'âme, la galerie en planche contact, les enfants.
 - **Love & Weddings** : l'approche « presque invisible », le mur des mariages.
+- Partout : toute photo s'ouvre en grand dans une visionneuse (glisser, flèches, Échap).
 - **Contact** : formulaire simulé (prérempli selon le bouton d'où l'on vient), WhatsApp, téléphone, e-mail.
 - **404**.
 - Pas encore reprises (v2 si Sofie le souhaite) : **Nature & Travel** (une carte de l'accueil mène au formulaire avec « travel » choisi) et **About Me** (son contenu est sur l'accueil, section « Nice to meet you »).

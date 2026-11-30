@@ -1,11 +1,11 @@
 /* Love & weddings : titre centré et citation, puis deux photos qui viennent se poser contre la danse du centre
    (« rapprochement »), l'approche « presque invisible », le mur des mariages, l'appel. */
 import { html } from '../../outils/gabarit.mjs';
-import { photo, rangees } from '../gabarits/photos.mjs';
+import { photo, planche, ouvrir } from '../gabarits/photos.mjs';
 
 export const page = { cle: 'love-weddings', fichier: 'love-weddings', imagePartage: 'divers/hp0-1280.webp' };
 
-const MUR = ['mariage/w6', 'mariage/w8', 'mariage/w28', 'mariage/w19', 'mariage/w10', 'mariage/w0', 'mariage/w17', 'mariage/w21', 'mariage/w31', 'mariage/w13', 'mariage/w26', 'mariage/w16', 'mariage/w36', 'mariage/w11', 'mariage/w40', 'mariage/w12', 'mariage/w32', 'mariage/w22', 'mariage/w39', 'mariage/w9', 'mariage/w38', 'mariage/w18', 'mariage/w5'];
+const MUR = ['mariage/w6', 'mariage/w8', 'mariage/w0', 'mariage/w28', 'mariage/w19', 'mariage/w10', 'mariage/w36', 'mariage/w17', 'mariage/w21', 'mariage/w31', 'mariage/w13', 'mariage/w26', 'mariage/w16', 'mariage/w40'];
 
 export default (c) => html`
 <section class="page-ouverture ouverture-mariages" id="debut">
@@ -43,7 +43,7 @@ export default (c) => html`
 <section class="bloc conteneur" id="weddings">
   <p class="surtitre" data-anime>${c.t('mariages.galerie.surtitre')}</p>
   <h2 class="titre-section" data-anime="lignes">${c.tb('mariages.galerie.titre')}</h2>
-  ${rangees(c, MUR)}
+  ${planche(c, MUR, 'mariages')}
 </section>
 
 <section class="fin clair" id="fin">

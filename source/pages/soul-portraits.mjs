@@ -1,11 +1,12 @@
 /* Soul-portraits : ouverture scindée, le portrait s'ouvre d'un cercle autour du visage (« regard »),
    puis ce qu'est un portrait d'âme (section claire), la galerie, les enfants en bande qui glisse, l'appel. */
 import { html } from '../../outils/gabarit.mjs';
-import { photo, rangees } from '../gabarits/photos.mjs';
+import { photo, planche, ouvrir } from '../gabarits/photos.mjs';
 
 export const page = { cle: 'soul-portraits', fichier: 'soul-portraits', imagePartage: 'portraits/sp4-1280.webp' };
 
-const GALERIE = ['portraits/sp7', 'portraits/sp3', 'portraits/sp10', 'portraits/sp18', 'portraits/sp8', 'portraits/sp11', 'portraits/sp9', 'portraits/sp23', 'portraits/sp12', 'portraits/sp6', 'portraits/sp0', 'portraits/sp17', 'portraits/sp2', 'divers/hp2', 'portraits/sp14', 'portraits/sp24', 'portraits/sp25'];
+const GALERIE = ['portraits/sp7', 'portraits/sp10', 'portraits/sp18', 'portraits/sp8', 'portraits/sp11', 'portraits/sp23', 'portraits/sp12', 'portraits/sp6', 'portraits/sp2', 'divers/hp2', 'portraits/sp14', 'portraits/sp24', 'portraits/sp25'];
+const REGARD = ['portraits/sp4', 'portraits/sp0', 'portraits/sp3'];
 const ENFANTS = ['portraits/sp22', 'portraits/sp13', 'portraits/sp21', 'portraits/sp16', 'divers/hp3', 'portraits/sp19', 'portraits/sp20', 'portraits/sp15'];
 
 export default (c) => html`
@@ -21,8 +22,11 @@ export default (c) => html`
       </div>
     </div>
   </div>
-  <div class="regard" data-effet="regard">
-    ${photo(c, 'portraits/sp4', { classe: 'regard-cercle', ratio: false, sizes: '(max-width: 760px) 92vw, 46vw', priorite: true, attrs: 'data-iris-centre' })}
+  <div class="regard" data-effet="regard" data-iris-centre>
+    <div class="regard-cercle">
+      ${REGARD.map((n, i) => photo(c, n, { classe: `regard-photo${i === 0 ? ' actif' : ''}`, ratio: false, sizes: '(max-width: 760px) 92vw, 46vw', priorite: i === 0 }))}
+    </div>
+    <span class="regard-anneau" aria-hidden="true"></span>
   </div>
 </section>
 
@@ -44,7 +48,7 @@ export default (c) => html`
 <section class="bloc conteneur" id="portraits">
   <p class="surtitre" data-anime>${c.t('portraits.galerie.surtitre')}</p>
   <h2 class="titre-section" data-anime="lignes">${c.tb('portraits.galerie.titre')}</h2>
-  ${rangees(c, GALERIE)}
+  ${planche(c, GALERIE, 'portraits')}
 </section>
 
 <section class="enfants fond-2" id="children">
@@ -53,8 +57,8 @@ export default (c) => html`
     <blockquote class="enfants-citation" data-anime="mots"><p>${c.t('portraits.enfants.citation')}</p></blockquote>
     <p class="texte-doux" data-anime>${c.t('portraits.enfants.suite')}</p>
   </div>
-  <div class="bande" data-effet="bande-film" data-sens="1" role="img" aria-label="${c.s('portraits.enfants.region')}">
-    <div class="bande-piste">${ENFANTS.map((n) => photo(c, n, { sizes: '(max-width: 760px) 50vw, 24vw', alt: '' }))}</div>
+  <div class="bande" data-effet="bande-film" data-sens="1">
+    <div class="bande-piste">${ENFANTS.map((n) => ouvrir(c, n, 'enfants', photo(c, n, { sizes: '(max-width: 760px) 50vw, 24vw' })))}</div>
   </div>
 </section>
 
@@ -68,7 +72,7 @@ export default (c) => html`
         <a class="bouton bouton--contour" href="${c.site.contact.whatsapp}" target="_blank" rel="noopener">${c.t('commun.whatsapp')} ${c.site.contact.telephone}<span class="visuellement-cache"> ${c.t('commun.nouvelOnglet')}</span></a>
       </p>
     </div>
-    ${photo(c, 'portraits/sp3', { classe: 'fin-photo', sizes: '(max-width: 760px) 92vw, 40vw', attrs: 'data-anime="rideau"' })}
+    ${ouvrir(c, 'portraits/sp17', 'fin', photo(c, 'portraits/sp17', { classe: 'fin-photo', sizes: '(max-width: 760px) 92vw, 40vw', attrs: 'data-anime="rideau"' }))}
   </div>
 </section>
 `;

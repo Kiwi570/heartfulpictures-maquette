@@ -44,4 +44,35 @@ export default async function ({ contexte, attendrePret, attendre, BASE, R, T })
       if (!ok) R.echec('index des rassemblements', 'la photo ne suit pas le nom survolé', { page: '/', taille: '1366×768' });
     } finally { await ctx.close(); }
   }
+  {
+    /* Visionneuse : une photo de galerie s'ouvre, les flèches la font avancer, Échap la ferme, le lien direct l'ouvre. */
+    for (const taille of ['1366×768', '390×844']) {
+      const { ctx, page } = await contexte({ taille: T(taille) });
+      try {
+        await page.goto(`${BASE}/soul-portraits#portraits`, { waitUntil: 'load' });
+        await attendrePret(page);
+        const vignette = page.locator('.planche a.ouvre').nth(1);
+        await vignette.scrollIntoViewIfNeeded();
+        await vignette.click();
+        await attendre(700);
+        const ouverte = await page.$eval('[data-visionneuse]', (v) => !v.hidden);
+        if (!ouverte) { R.echec('visionneuse', 'un clic sur une photo de la galerie ne l’ouvre pas', { page: '/soul-portraits', taille }); continue; }
+        const avant = await page.$eval('.vis-compteur', (e) => e.textContent);
+        await page.keyboard.press('ArrowRight');
+        await attendre(500);
+        const apres = await page.$eval('.vis-compteur', (e) => e.textContent);
+        if (avant === apres) R.echec('visionneuse', `la flèche ne change pas de photo (${avant})`, { page: '/soul-portraits', taille });
+        const dims = await page.$eval('.vis-image', (i) => { const r = i.getBoundingClientRect(); return { w: r.width, h: r.height, top: r.top, bottom: r.bottom, vh: innerHeight }; });
+        if (dims.w < 100 || dims.top < 0 || dims.bottom > dims.vh) R.echec('visionneuse', `photo mal placée (${Math.round(dims.w)} px de large, de ${Math.round(dims.top)} à ${Math.round(dims.bottom)} px)`, { page: '/soul-portraits', taille });
+        await page.keyboard.press('Escape');
+        await attendre(500);
+        if (!(await page.$eval('[data-visionneuse]', (v) => v.hidden))) R.echec('visionneuse', 'Échap ne ferme pas la visionneuse', { page: '/soul-portraits', taille });
+        await page.goto(`${BASE}/retreats-events#voir=creativity/2`, { waitUntil: 'load' });
+        await attendrePret(page);
+        await attendre(900);
+        const cpt = await page.$eval('.vis-compteur', (e) => e.textContent).catch(() => '');
+        if (!cpt.startsWith('2 /')) R.echec('visionneuse', `le lien direct #voir=creativity/2 n’ouvre pas la 2e photo (« ${cpt} »)`, { page: '/retreats-events', taille });
+      } finally { await ctx.close(); }
+    }
+  }
 }

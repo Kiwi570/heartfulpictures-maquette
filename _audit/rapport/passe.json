@@ -1,14 +1,13 @@
 {
- "id": "20261130-154003-complet-cible-partiel",
- "date": "2026-11-30T15:44:27.463Z",
+ "id": "20261130-173853-complet-cible-partiel",
+ "date": "2026-11-30T17:40:05.123Z",
  "niveau": "complet",
- "pages": "/,/love-weddings,/soul-portraits,/retreats-events",
+ "pages": "/",
  "etapes": [
   "fichiers",
-  "mesures",
-  "ecran"
+  "mesures"
  ],
- "version": "1",
+ "version": "2",
  "echecs": 0,
  "aRegarder": 1,
  "nonLances": 0,
