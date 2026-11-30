@@ -18,7 +18,7 @@ function carte(c, r, i, T) {
       <span class="carte-ev-nombre">${r.photos.length} ${c.t('retreats.photos')}</span>
     </a>
     <div class="carte-ev-texte">
-      <span class="carte-ev-num">${String(i + 1).padStart(2, '0')}</span>
+      <span class="carte-ev-num">${r.cle === 'more' ? '+' : String(i + 1).padStart(2, '0')}</span>
       <h3>${r.nom}</h3>
       ${r.annee ? html`<p class="carte-ev-annee">${r.annee}</p>` : ''}
       ${t ? html`<blockquote class="carte-ev-mot"><p>“${t.extrait}”</p><footer>${t.auteur}${t.original ? html` · ${c.t('retreats.liste.traduit')}` : ''}</footer></blockquote>` : ''}

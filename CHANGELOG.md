@@ -1,5 +1,9 @@
 # Journal des versions · HeArtful pictures
 
+## v2.1 · 30 novembre 2026
+
+- Retreats & Events : la carte « And more circles » n'est plus numérotée 15 (le titre annonce quatorze rassemblements), elle porte un « + ».
+
 ## v2 · 30 novembre 2026
 
 Corrections issues de l'audit UX et design (note de la v1 : 3,4 sur 5).
