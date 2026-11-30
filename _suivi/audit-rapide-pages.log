@@ -1,0 +1,43 @@
+… fichiers
+  fait en 0 s
+… grille
+  fait en 26 s
+… mesures
+  22/30
+  fait en 42 s
+… mesures:balayage
+  fait en 0 s
+… films
+  fait en 106 s
+… bords
+  fait en 42 s
+… parcours:intro
+  fait en 48 s
+… parcours:menu
+  fait en 4 s
+… parcours:liens
+  fait en 83 s
+… parcours:hauteur
+  fait en 33 s
+… parcours:projet
+  fait en 0 s
+… ecran
+  fait en 11 s
+… fluidite
+  fait en 152 s
+… mouvement
+  fait en 115 s
+… vitesse
+  fait en 13 s
+… captures
+  fait en 116 s
+… safari
+  fait en 0 s
+
+Échecs : 16 · À regarder : 10 · Non lancé : 1
+Relancer seulement ce qui a échoué : node _audit/audit.mjs --rapide --seulement=fichiers,mesures
+Rapport : /home/claude/heartfulpictures-maquette/_audit/rapport/rapport.md (passe 20261130-143921-rapide-cible)
+
+real	13m12.216s
+user	0m56.508s
+sys	0m18.980s

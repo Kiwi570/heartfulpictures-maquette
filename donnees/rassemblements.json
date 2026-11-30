@@ -1,0 +1,191 @@
+[
+ {
+  "cle": "shamballah",
+  "nom": "Shamballah Vision Festival",
+  "annee": "2025",
+  "temoignage": null,
+  "couverture": "ev/56",
+  "photos": [
+   "ev/57",
+   "ev/56",
+   "ev/48",
+   "ev/50"
+  ]
+ },
+ {
+  "cle": "riseup",
+  "nom": "RiseUp Festival",
+  "annee": "2024",
+  "temoignage": null,
+  "couverture": "ev/55",
+  "photos": [
+   "ev/32",
+   "ev/55",
+   "ev/54",
+   "ev/33",
+   "ev/0",
+   "ev/25",
+   "ev/4",
+   "ev/24"
+  ]
+ },
+ {
+  "cle": "filia",
+  "nom": "Filia Festival",
+  "annee": "2025",
+  "temoignage": null,
+  "couverture": "ev/62",
+  "photos": [
+   "ev/30",
+   "ev/43",
+   "ev/34",
+   "ev/49",
+   "ev/65",
+   "ev/63",
+   "ev/62"
+  ]
+ },
+ {
+  "cle": "filia-meres-filles",
+  "nom": "Mother-daughter shoots at Filia Festival",
+  "annee": "2025",
+  "temoignage": null,
+  "couverture": "ev/60",
+  "photos": [
+   "ev/64",
+   "ev/61",
+   "ev/58",
+   "ev/53",
+   "ev/60",
+   "ev/59"
+  ]
+ },
+ {
+  "cle": "mandorla",
+  "nom": "Mandorla-feest",
+  "annee": "2025",
+  "temoignage": null,
+  "couverture": "ev/27",
+  "photos": [
+   "ev/26",
+   "ev/27",
+   "ev/29",
+   "ev/28"
+  ]
+ },
+ {
+  "cle": "creativity",
+  "nom": "Creativity Fest",
+  "annee": "2024",
+  "temoignage": "steven",
+  "couverture": "ev/11",
+  "photos": [
+   "ev/6",
+   "ev/8",
+   "ev/9",
+   "ev/11"
+  ]
+ },
+ {
+  "cle": "mantras",
+  "nom": "Mantras & ecstatic dance, live music by Mystical Mystery",
+  "annee": "",
+  "temoignage": "mystical",
+  "couverture": "ev/7",
+  "photos": [
+   "ev/23",
+   "ev/5",
+   "ev/10",
+   "ev/7"
+  ]
+ },
+ {
+  "cle": "tantra",
+  "nom": "Tantra retreat in Ibiza by Trijn Amrita",
+  "annee": "",
+  "temoignage": null,
+  "couverture": "ev/22",
+  "photos": [
+   "ev/21",
+   "ev/51",
+   "ev/17",
+   "ev/40",
+   "ev/22",
+   "ev/46"
+  ]
+ },
+ {
+  "cle": "surya-gopi",
+  "nom": "Surya Festival, during the concert of Gopi",
+  "annee": "2024",
+  "temoignage": null,
+  "couverture": "ev/2",
+  "photos": [
+   "ev/2",
+   "ev/52",
+   "ev/35",
+   "ev/66"
+  ]
+ },
+ {
+  "cle": "bonobo",
+  "nom": "Bonobo’s weekend at Mandorla",
+  "annee": "",
+  "temoignage": null,
+  "couverture": "ev/16",
+  "photos": [
+   "ev/16",
+   "ev/19"
+  ]
+ },
+ {
+  "cle": "joy-of-singing",
+  "nom": "The joy of singing, workshop at De Ongetemde Stem",
+  "annee": "",
+  "temoignage": "gwendolyn",
+  "couverture": "ev/37",
+  "photos": [
+   "ev/37",
+   "ev/3",
+   "ev/20",
+   "ev/18"
+  ]
+ },
+ {
+  "cle": "mystical-surya",
+  "nom": "Mystical Mystery at Surya Festival",
+  "annee": "2024",
+  "temoignage": null,
+  "couverture": "ev/47",
+  "photos": [
+   "ev/41",
+   "ev/42",
+   "ev/12",
+   "ev/47",
+   "ev/31",
+   "ev/36"
+  ]
+ },
+ {
+  "cle": "nessi-gomes",
+  "nom": "Nessi Gomes workshop, Vocal Odyssey, Surya Festival",
+  "annee": "2024",
+  "temoignage": null,
+  "couverture": "ev/44",
+  "photos": [
+   "ev/44",
+   "ev/45"
+  ]
+ },
+ {
+  "cle": "pentagram",
+  "nom": "Pentagram gathering",
+  "annee": "",
+  "temoignage": null,
+  "couverture": "ev/38",
+  "photos": [
+   "ev/38",
+   "ev/14"
+  ]
+ }
+]

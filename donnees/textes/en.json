@@ -1,0 +1,285 @@
+{
+  "commun": {
+    "navigation": "Main navigation",
+    "menu": "Menu",
+    "fermer": "Close",
+    "langueAutre": "Other language",
+    "actionEntete": "Book a shoot",
+    "appeler": "Call",
+    "whatsapp": "WhatsApp",
+    "ecrire": "Write to Sofie",
+    "sommaire": "Site map",
+    "retourHaut": "Back to top",
+    "maquette": "Mock-up made from the current HeArtful pictures website: forms are simulated, nothing is sent.",
+    "legal": "Legal notice · Privacy policy: to be completed",
+    "evitement": "Skip to content",
+    "mentionIa": "AI-generated illustration",
+    "pause": "Pause",
+    "lecture": "Play",
+    "introLigne": "Photography by Sofie Luyten",
+    "photographe": "Photographer",
+    "region": "Based in Flanders, Belgium",
+    "logo": "HeArtful pictures, home",
+    "nouvelOnglet": "(opens in a new tab)",
+    "contactTitre": "Contact",
+    "traduit": "translated from Dutch"
+  },
+  "pages": {
+    "accueil": {
+      "titre": "HeArtful pictures · Sofie Luyten, photographer in Flanders",
+      "description": "Conscious events and retreats, soul-portraits, love and weddings: authentic, spontaneous photographs full of emotion by Sofie Luyten.",
+      "nav": "Home",
+      "partageAlt": "HeArtful pictures: a singing circle in a yurt, photographed by Sofie Luyten",
+      "accroche": "Authentic, spontaneous, full of emotion"
+    },
+    "retreats-events": {
+      "titre": "Conscious events & retreats · HeArtful pictures",
+      "description": "Festivals, retreats and workshops that nourish authentic connection, photographed by Sofie Luyten. Reasonable or negotiable prices, especially for non-profit events.",
+      "nav": "Retreats & Events",
+      "partageAlt": "Dancing at a conscious festival, photographed by Sofie Luyten",
+      "accroche": "Conscious events & retreats"
+    },
+    "soul-portraits": {
+      "titre": "Soul-portraits · HeArtful pictures",
+      "description": "Longer portrait shoots for a meaningful time in your life, starting with a walk together. Authenticity, spontaneity and emotion.",
+      "nav": "Soul-portraits",
+      "partageAlt": "Soul-portrait of a smiling girl, by Sofie Luyten",
+      "accroche": "Soul-portraits"
+    },
+    "love-weddings": {
+      "titre": "Love & weddings · HeArtful pictures",
+      "description": "Natural wedding photography: Sofie makes herself almost invisible, so the couple can simply be together.",
+      "nav": "Love & Weddings",
+      "partageAlt": "A couple dancing hand in hand in a meadow, by Sofie Luyten",
+      "accroche": "Love & weddings"
+    },
+    "contact": {
+      "titre": "Contact · HeArtful pictures",
+      "description": "Send Sofie Luyten a message or WhatsApp her about your event, your soul-portrait or your wedding.",
+      "nav": "Contact",
+      "partageAlt": "Sofie Luyten, self-portrait with her camera",
+      "accroche": "Let’s meet"
+    },
+    "404": {
+      "titre": "Page not found · HeArtful pictures",
+      "description": "This page does not exist.",
+      "nav": "Page not found",
+      "partageAlt": "A lone tree in the fog",
+      "accroche": "Page not found"
+    }
+  },
+  "accueil": {
+    "hero": {
+      "surtitre": "Sofie Luyten · Photographer · Flanders",
+      "titre1": "He<em>Art</em>ful",
+      "titre2": "pictures",
+      "texte": "I love life, I love people. I photograph conscious gatherings, soul-portraits and weddings: authentic, spontaneous and full of emotion.",
+      "action": "Book a shoot",
+      "secondaire": "See the gatherings",
+      "info": "Freelance photographer since 2006",
+      "cercle": "Twelve photographs by Sofie Luyten, arranged in a circle"
+    },
+    "manifeste": {
+      "surtitre": "Why I photograph",
+      "citation": "Seeing what connects us, what is there behind the surface.",
+      "texte": "My favourite events to attend and to capture are the ones that nourish authentic connection and help us grow in consciousness. A beautiful way to capture feeling: connection with self, nature and others, and authentic forms of expression.",
+      "alt": "Singing circle in a yurt, with a guitar, black and white"
+    },
+    "work": {
+      "surtitre": "What I photograph",
+      "titre": "Four ways to <em>work together</em>",
+      "retreats": {
+        "titre": "Retreats & events",
+        "texte": "Festivals, retreats and workshops that nourish connection. Prices are very reasonable or negotiable, especially for non-profit events.",
+        "lien": "See the gatherings"
+      },
+      "portraits": {
+        "titre": "Soul-portraits",
+        "texte": "Longer portrait shoots for a meaningful or special time in your life. We start with a walk, to get to know each other.",
+        "lien": "Discover soul-portraits"
+      },
+      "weddings": {
+        "titre": "Love & weddings",
+        "texte": "A natural approach: I make myself almost invisible, making space for the two of you to simply be together.",
+        "lien": "See the weddings"
+      },
+      "nature": {
+        "titre": "Nature & travel",
+        "texte": "Always in for assignments that require travelling, capturing the earth’s beauty, or a person in a stunning landscape.",
+        "lien": "Ask about a travel assignment"
+      }
+    },
+    "gatherings": {
+      "surtitre": "Circles I have photographed",
+      "titre": "Gatherings, <em>one by one</em>",
+      "texte": "Festivals, ceremonies, singing workshops and retreats. Each name opens its photographs on the Retreats & Events page.",
+      "aide": "Hover or scroll through the names",
+      "lien": "All gatherings"
+    },
+    "mots": {
+      "surtitre": "Kind words",
+      "titre": "“Didn’t even feel like there <em>was a camera</em>”"
+    },
+    "marche": {
+      "surtitre": "How a soul-portrait begins",
+      "titre": "Before the shoot, <em>we go for a walk</em>",
+      "texte": "A soul-portrait is a longer portrait shoot, for a meaningful or special time in your life.",
+      "lien": "More about soul-portraits",
+      "e1t": "A walk and a talk",
+      "e1": "We go for a walk, to get to know each other better, to talk and share.",
+      "e2t": "Feeling at home",
+      "e2": "We come to a point of feeling familiar and comfortable.",
+      "e3t": "Space and time",
+      "e3": "It is important for me to make space and time for you to really be yourself.",
+      "e4t": "A series of who you are",
+      "e4": "Portraits that reveal the real you, a glimpse of your soul’s specific beauty."
+    },
+    "sofie": {
+      "surtitre": "This is me",
+      "titre": "Nice to meet you, <em>I am Sofie</em>",
+      "texte1": "Born in ’84 in Flanders, Belgium. I studied photography at KdG in Antwerp, graduated with distinction in 2006, and have worked as a freelance photographer ever since.",
+      "texte2": "I have always worked mostly, and preferably, with people. I started in the world of fashion and commercial photography, and gradually moved towards pictures with depth: authenticity, emotion.",
+      "parcoursTitre": "Path",
+      "p1": "Professional Bachelor in Photography, KdG Antwerp",
+      "p1a": "2003–2006",
+      "p2": "Photographer for film festivals and conscious festivals: Tarkovski, RiseUp, Filia, Magical Zen Festival",
+      "p2a": "2017–2023",
+      "p3": "Photographer at CastingStudio",
+      "p3a": "2019–2022",
+      "clientsTitre": "Clients",
+      "clients": "CastingStudio · RiseUp festival · Filia festival · The Bigger Picture · Mystical Mystery · Stich & Pill Magazine",
+      "aimeTitre": "Things I love (not chronologically)",
+      "aime": "travelling · authentic connection · bonfires · meditation · dancing · community living · adventure · my children and husband · picking food from the garden · singing · flowers · walking barefoot · cuddling · the sea · sleeping under the stars · swimming in nature · deep conversations · deep space-holding · connecting with nature ·",
+      "alt": "Sofie Luyten, self-portrait with her camera in warm light"
+    },
+    "fin": {
+      "titre": "Tell me about <em>your moment</em>",
+      "texte": "An event, a special time in your life, a wedding or a journey: send a message or WhatsApp me."
+    }
+  },
+  "retreats": {
+    "surtitre": "Retreats & events",
+    "titre1": "Conscious events",
+    "titre2": "<em>&amp; retreats</em>",
+    "texte": "These are my favourite events to attend and to capture: events that nourish authentic connection, to grow in consciousness. A beautiful way to capture feeling: connection with self, nature and others, and authentic forms of expression.",
+    "action": "Tell me about your event",
+    "info": "Reasonable or negotiable prices, especially for non-profit events",
+    "bande": "A strip of photographs from conscious festivals",
+    "pourquoi": {
+      "surtitre": "Why these events",
+      "titre": "A movement I <em>fully support</em>",
+      "texte": "I love events and retreats that support self-development and healing. It’s beautiful to see how much choice there is nowadays, and I’m fully supporting this movement. For this reason, prices for these kinds of events are very reasonable or negotiable, especially if they are non-profit events.",
+      "prix": "Very reasonable or negotiable prices",
+      "prixDetail": "especially for non-profit events"
+    },
+    "liste": {
+      "titre": "The gatherings",
+      "aller": "Go to a gathering"
+    },
+    "photos": "photographs",
+    "plus": {
+      "titre": "And more <em>circles</em>",
+      "texte": "Moments from other festival days."
+    },
+    "fin": {
+      "titre": "Organising a <em>gathering</em>?",
+      "texte": "Tell me about your festival, retreat or workshop: the dates, the place and what it is about."
+    }
+  },
+  "portraits": {
+    "surtitre": "Soul-portraits",
+    "titre1": "Soul-",
+    "titre2": "<em>portraits</em>",
+    "texte": "I love life, I love people. Seeing what connects us, what is there behind the surface. In my soul-portraits, I like to capture authenticity, spontaneity and emotion.",
+    "action": "Book a soul-portrait",
+    "info": "Longer portrait shoots, starting with a walk",
+    "offre": {
+      "surtitre": "What a soul-portrait is",
+      "titre": "A beautiful series of <em>who you really are</em>",
+      "texte1": "I offer special soul-portraits. These are longer portrait shoots, for example in a meaningful or special time in your life, with the goal of making a beautiful series of who you really are.",
+      "texte2": "Before the shoot we go for a walk, to get to know each other better, to talk and share. So we come to a point of feeling familiar and comfortable, and I get a glimpse of what is alive in you, what wants to be shown and expressed in the pictures.",
+      "texte3": "It is important for me to make space and time for you to really be yourself. This makes portraits that can reveal the real you, that show a glimpse of your soul’s specific beauty."
+    },
+    "galerie": {
+      "surtitre": "Portraits",
+      "titre": "Behind <em>the surface</em>"
+    },
+    "enfants": {
+      "surtitre": "Children",
+      "citation": "Children are, with their natural authenticity and expression, one of my favourite subjects",
+      "suite": "(although it needs a bit more patience sometimes ;))",
+      "region": "Portraits of children, horizontal strip"
+    },
+    "fin": {
+      "titre": "A meaningful time <em>in your life</em>?",
+      "texte": "A new chapter, a pregnancy, a family, or simply you: tell me what is going on, and we will plan our walk."
+    }
+  },
+  "mariages": {
+    "surtitre": "Love & weddings",
+    "titre1": "Love",
+    "titre2": "<em>&amp; weddings</em>",
+    "citation": "Love is what gives life meaning.",
+    "texte": "It is always an honour to be the one to capture one of the most precious and loving days in a couple’s life.",
+    "action": "Tell me about your day",
+    "info": "A natural approach, almost invisible",
+    "approche": {
+      "surtitre": "My approach",
+      "titre": "Almost <em>invisible</em>",
+      "texte": "I like a natural approach in my weddings, where I make myself almost invisible, making space for the couple to interact authentically, resulting in spontaneous and romantic photos."
+    },
+    "galerie": {
+      "surtitre": "Weddings",
+      "titre": "Spontaneous <em>&amp; romantic</em>"
+    },
+    "fin": {
+      "titre": "Getting <em>married</em>?",
+      "texte": "Tell me your date, the place, and a little about the two of you."
+    }
+  },
+  "contact": {
+    "surtitre": "Contact",
+    "titre1": "Let’s",
+    "titre2": "<em>meet</em>",
+    "texte": "Tell me about your event, your special moment or your wedding day. Send a message, or WhatsApp me.",
+    "action": "Write to Sofie",
+    "info": "WhatsApp +32 456 01 45 15",
+    "eventail": "Three photographs by Sofie Luyten",
+    "direct": {
+      "titre": "Directly",
+      "whatsapp": "WhatsApp",
+      "telephone": "Phone",
+      "email": "E-mail",
+      "region": "Based in Flanders, Belgium. Always in for assignments that require travelling."
+    },
+    "form": {
+      "titre": "Write to <em>Sofie</em>",
+      "texte": "A few words are enough to start.",
+      "nom": "Your name",
+      "email": "E-mail",
+      "tel": "Phone (optional)",
+      "sujet": "What is it about?",
+      "sujetEvent": "A conscious event or retreat",
+      "sujetPortrait": "A soul-portrait",
+      "sujetWedding": "A wedding",
+      "sujetTravel": "A nature or travel assignment",
+      "sujetAutre": "Something else",
+      "date": "Date or period (optional)",
+      "message": "Your message",
+      "envoyer": "Send my message",
+      "donnees": "Your details are only used to answer your message. Privacy policy: to be completed."
+    },
+    "sofie": {
+      "titre": "Nice to meet <em>you</em>",
+      "texte": "I am Sofie Luyten, born in ’84 in Flanders. Freelance photographer since 2006, I work mostly, and preferably, with people.",
+      "lien": "More about me",
+      "alt": "Sofie Luyten, self-portrait with her camera"
+    }
+  },
+  "introuvable": {
+    "titre": "This moment <em>wasn’t captured</em>",
+    "texte": "The page you are looking for does not exist. Let’s go back to the circle.",
+    "retour": "Back to the home page",
+    "alt": "A lone tree in the fog"
+  }
+}

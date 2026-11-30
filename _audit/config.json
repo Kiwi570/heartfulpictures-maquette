@@ -1,0 +1,6 @@
+{
+  "siteActuel": "sites.google.com/view/heartfulpictures",
+  "pagesTypes": ["/", "/retreats-events", "/soul-portraits", "/contact"],
+  "effets": ["cercle", "braises", "index-photo", "bande-film", "regard", "rapprochement", "eventail", "ruban-aime"],
+  "grille": { "dispenses": {} }
+}

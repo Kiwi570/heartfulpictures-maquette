@@ -1,0 +1,14 @@
+Aperçu de / · dossier /home/claude/heartfulpictures-maquette/_audit/apercu
+  ordinateur : intro 2.8 s, défilement 13.1 s, voile vers /retreats-events · accueil-ordinateur.mp4 (2571 Ko)
+  telephone : intro 2.7 s, défilement 20 s, voile vers /retreats-events · accueil-telephone.mp4 (1152 Ko)
+  planche.jpg (avec la vitrine en tête)
+  ordinateur : premier écran, 23 % bouge seul en 2 s, 2 % réagit à la souris
+  telephone : premier écran, 14 % bouge seul en 2 s
+  ordinateur : accueil de 9.1 écrans de défilement, scènes épinglées comprises · aucun écran presque vide sur 17
+  telephone : accueil de 11.4 écrans de défilement, scènes épinglées comprises · aucun écran presque vide sur 20
+  images-ordinateur.jpg, images-telephone.jpg (le film en mosaïque), vides.json
+  À regarder soi-même avant de l’envoyer : l’accueil fait-il au moins aussi fort que la vitrine, sans lui ressembler ?
+
+real	2m7.990s
+user	1m0.234s
+sys	0m8.835s

@@ -1,0 +1,15 @@
+{
+  "nom": "HeArtful pictures",
+  "adresse": "https://heartfulpictures-maquette.vercel.app",
+  "siteActuel": "sites.google.com/view/heartfulpictures",
+  "version": 1,
+  "langues": ["en"],
+  "navigation": ["accueil", "retreats-events", "soul-portraits", "love-weddings", "contact"],
+  "actionEntete": { "page": "contact", "ancre": "write" },
+  "couleurs": { "fond": "#17110E", "texte": "#F3EEE8", "voile": "#241B16", "ouverture": "#17110E", "menu": "#17110E", "theme": "#17110E" },
+  "formeVoile": "vague",
+  "contact": { "telephone": "+32 456 01 45 15", "telephoneLien": "+32456014515", "whatsapp": "https://wa.me/32456014515", "email": "sofieluyten@hotmail.com", "region": "Flanders, Belgium" },
+  "polices": ["/assets/fonts/instrument-serif-400.woff2", "/assets/fonts/figtree-400.woff2"],
+  "imagePartage": "ev/39-960.webp",
+  "curseur": false
+}

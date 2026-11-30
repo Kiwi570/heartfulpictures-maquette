@@ -1,0 +1,200 @@
+{
+  "avertissements": [
+    "logo pris dans assets/images (logo-clair.svg) : aucun logo dans donnees/images.json, vérifier que ce n'est pas celui du socle"
+  ],
+  "cartes": [
+    {
+      "page": "accueil",
+      "langue": "en",
+      "fichier": "assets/partage/accueil-en.jpg",
+      "gabarit": "droite",
+      "image": "ev/39-960.webp",
+      "poids": 77461,
+      "sujet": {
+        "x": 600,
+        "y": 0,
+        "l": 600,
+        "h": 513
+      },
+      "textes": [
+        {
+          "x": 64,
+          "y": 56,
+          "l": 280,
+          "h": 64
+        },
+        {
+          "x": 64,
+          "y": 234,
+          "l": 480,
+          "h": 193
+        },
+        {
+          "x": 64,
+          "y": 542,
+          "l": 480,
+          "h": 36
+        }
+      ],
+      "recouvrement": 0
+    },
+    {
+      "page": "contact",
+      "langue": "en",
+      "fichier": "assets/partage/contact-en.jpg",
+      "gabarit": "droite",
+      "image": "ev/37-960.webp",
+      "poids": 72032,
+      "sujet": {
+        "x": 762,
+        "y": 197,
+        "l": 278,
+        "h": 365
+      },
+      "textes": [
+        {
+          "x": 64,
+          "y": 56,
+          "l": 280,
+          "h": 64
+        },
+        {
+          "x": 64,
+          "y": 299,
+          "l": 480,
+          "h": 64
+        },
+        {
+          "x": 64,
+          "y": 542,
+          "l": 480,
+          "h": 36
+        },
+        {
+          "x": 600,
+          "y": 0,
+          "l": 90,
+          "h": 630
+        }
+      ],
+      "recouvrement": 0
+    },
+    {
+      "page": "love-weddings",
+      "langue": "en",
+      "fichier": "assets/partage/love-weddings-en.jpg",
+      "gabarit": "droite",
+      "image": "divers/hp0-1280.webp",
+      "poids": 74522,
+      "sujet": {
+        "x": 717,
+        "y": 128,
+        "l": 435,
+        "h": 502
+      },
+      "textes": [
+        {
+          "x": 64,
+          "y": 56,
+          "l": 280,
+          "h": 64
+        },
+        {
+          "x": 64,
+          "y": 299,
+          "l": 480,
+          "h": 64
+        },
+        {
+          "x": 64,
+          "y": 542,
+          "l": 480,
+          "h": 36
+        },
+        {
+          "x": 600,
+          "y": 0,
+          "l": 90,
+          "h": 630
+        }
+      ],
+      "recouvrement": 0
+    },
+    {
+      "page": "retreats-events",
+      "langue": "en",
+      "fichier": "assets/partage/retreats-events-en.jpg",
+      "gabarit": "droite",
+      "image": "ev/23-960.webp",
+      "poids": 84788,
+      "sujet": {
+        "x": 655,
+        "y": 179,
+        "l": 486,
+        "h": 446
+      },
+      "textes": [
+        {
+          "x": 64,
+          "y": 56,
+          "l": 280,
+          "h": 64
+        },
+        {
+          "x": 64,
+          "y": 267,
+          "l": 480,
+          "h": 129
+        },
+        {
+          "x": 64,
+          "y": 542,
+          "l": 480,
+          "h": 36
+        },
+        {
+          "x": 600,
+          "y": 0,
+          "l": 49,
+          "h": 630
+        }
+      ],
+      "recouvrement": 0
+    },
+    {
+      "page": "soul-portraits",
+      "langue": "en",
+      "fichier": "assets/partage/soul-portraits-en.jpg",
+      "gabarit": "droite",
+      "image": "portraits/sp4-1280.webp",
+      "poids": 50915,
+      "sujet": {
+        "x": 600,
+        "y": 0,
+        "l": 600,
+        "h": 630
+      },
+      "textes": [
+        {
+          "x": 64,
+          "y": 56,
+          "l": 280,
+          "h": 64
+        },
+        {
+          "x": 64,
+          "y": 299,
+          "l": 480,
+          "h": 64
+        },
+        {
+          "x": 64,
+          "y": 542,
+          "l": 480,
+          "h": 36
+        }
+      ],
+      "recouvrement": 0
+    }
+  ]
+}

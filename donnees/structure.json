@@ -1,0 +1,12 @@
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "HeArtful pictures",
+  "alternateName": "Sofie Luyten Photography",
+  "url": "https://heartfulpictures-maquette.vercel.app/",
+  "telephone": "+32456014515",
+  "email": "sofieluyten@hotmail.com",
+  "areaServed": "Belgium",
+  "founder": { "@type": "Person", "name": "Sofie Luyten", "jobTitle": "Photographer", "alumniOf": "KdG Antwerp" },
+  "description": "Freelance photographer since 2006: conscious events and retreats, soul-portraits, love and weddings, nature and travel."
+}

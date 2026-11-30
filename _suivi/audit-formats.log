@@ -1,0 +1,19 @@
+… mesures
+  17/234
+  43/234
+  76/234
+  100/234
+  127/234
+  155/234
+  169/234
+  191/234
+  211/234
+  fait en 296 s
+… mesures:balayage
+  fait en 47 s
+… ecran
+  fait en 13 s
+
+Échecs : 4 · À regarder : 1 · Non lancé : 0
+Relancer seulement ce qui a échoué : node _audit/audit.mjs --complet --pages=/,/love-weddings,/soul-portraits --seulement=fichiers,mesures
+Rapport : /home/claude/heartfulpictures-maquette/_audit/rapport/rapport.md (passe 20261130-151602-complet-partiel)
